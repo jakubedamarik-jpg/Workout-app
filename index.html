@@ -472,6 +472,26 @@
   .tr-prog{color:var(--muted); font-size:14px; font-weight:600}
   .tr-fin-big{min-height:52px; font-size:16px}
   .tr-cancel{color:var(--danger); font-size:14px; padding:10px 16px; min-height:44px; align-self:center}
+  /* pauza mezi sériemi */
+  .tr-head{flex-wrap:wrap; row-gap:8px}
+  .tr-head .tr-tit{flex-basis:0}
+  @media(min-width:920px){ .tr-head{position:sticky; top:0; z-index:30; padding:10px 0;
+    background:rgba(12,14,19,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)} }
+  .tr-pz{flex:1 0 100%; display:flex; align-items:center; gap:6px; min-width:0}
+  .tr-pz.hidden{display:none}
+  .tr-pz-t{flex:1 1 auto; min-width:0; position:relative; overflow:hidden; display:flex; align-items:center; gap:8px; min-height:44px;
+    padding:0 12px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid var(--border2);
+    font-weight:800; font-size:15px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .tr-pz-bar{position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(249,115,22,.25); pointer-events:none; transition:width 1s linear}
+  .tr-pz-t > span{position:relative; overflow:hidden; text-overflow:ellipsis}
+  .tr-pz-c{color:var(--muted); font-weight:600; font-size:13px; flex:none}
+  .tr-pz.go .tr-pz-t{background:linear-gradient(135deg,#10b981,#059669); border-color:transparent; color:#fff}
+  .tr-pz.go .tr-pz-bar{display:none}
+  .tr-pz.go .tr-pz-c{color:#fff; font-weight:800; font-size:15px}
+  @media(max-width:359px){ .tr-pz{gap:4px} .tr-pz-t{padding:0 9px; gap:6px} .tr-pz-lg{display:none} }
+  .tr-pz-b{flex:none; min-width:44px; min-height:44px; padding:0 8px; border-radius:12px; border:1px solid var(--border2);
+    background:rgba(0,0,0,.2); color:var(--text); font:inherit; font-weight:700; font-size:13px; cursor:pointer}
+  .tr-pz-b:disabled{opacity:.35; cursor:default}
   @media(max-width:419px){ .ed-head .sh-t{display:none} .ed-head .share-btn{padding:8px 11px} }
 
   /* ---------- relace tréninku, zápis, běh ---------- */
@@ -828,6 +848,12 @@
       <button class="iconbtn" onclick="ukazSeznam()" title="Zpět na seznam" aria-label="Zpět na seznam">←</button>
       <div class="tr-tit"><strong id="trNazev"></strong><span id="trCas">0:00</span></div>
       <button class="btn ok tr-fin" id="trFin" onclick="dokonciTrenink()">Dokončit</button>
+      <div class="tr-pz hidden" id="trPauza" role="timer" aria-label="Pauza mezi sériemi">
+        <div class="tr-pz-t"><i class="tr-pz-bar" id="trPzBar"></i><span id="trPzTx">⏱ 0:00</span><span class="tr-pz-c" id="trPzC"></span></div>
+        <button class="tr-pz-b" id="trPzM" onclick="pauzaCil(-15)" aria-label="Zkrátit cíl pauzy o 15 sekund">−15</button>
+        <button class="tr-pz-b" id="trPzP" onclick="pauzaCil(15)" aria-label="Prodloužit cíl pauzy o 15 sekund">+15</button>
+        <button class="tr-pz-b" id="trPzX" onclick="pauzaStop()" aria-label="Skrýt pauzu">✕</button>
+      </div>
     </div>
     <div class="zp-bar hidden" id="zpBar">
       <div class="zp-chips"><button class="chip" id="zpDnes" onclick="zpDen(0)">Dnes</button><button class="chip" id="zpVcera" onclick="zpDen(-1)">Včera</button></div>
@@ -1455,6 +1481,10 @@ if(aktivni){   /* starší formát bez vlastní sestavy cviků → kopie z plán
   aktivni.cviky = aktivni.cviky.filter((c, i, a) => c && typeof c === "object" && Number.isInteger(c.cvikId) && CVIK_MAP[c.cvikId] &&
     a.findIndex(x => x && x.cvikId === c.cvikId) === i);
   for(const c of aktivni.cviky){ c.serie = Math.min(12, Math.max(1, parseInt(c.serie, 10) || 1)); srovnejSady(c); }
+  const pz = aktivni.pauza;   /* pauza = {t: start, c: cvikId, i: index série, z: signál hotov} */
+  if(pz !== undefined && (!pz || typeof pz !== "object" || Array.isArray(pz) || !Number.isFinite(pz.t) || !Number.isInteger(pz.c) || !Number.isInteger(pz.i)))
+    delete aktivni.pauza;
+  else if(pz) aktivni.pauza = {t:pz.t, c:pz.c, i:pz.i, z:pz.z === true};
 }
 let aktualniId = null;
 let fPartie = "vše";
@@ -1918,6 +1948,7 @@ function zobrazRelaci(r){
   document.getElementById("viewTrening").classList.toggle("txmode", r === "text");
   document.getElementById("txBox").classList.toggle("hidden", r !== "text");
   if(r === "text") renderText(); else renderRelace();
+  renderPauza();
   window.scrollTo(0, 0);
 }
 function ukazTrenink(){
@@ -1987,6 +2018,7 @@ function opustTrenink(){
 }
 function aktualizujCas(){
   if(rezim === "trenink" && aktivni) document.getElementById("trCas").textContent = fmtCas(ted() - aktivni.t0);
+  renderPauza();
 }
 let wakeReq = false;
 async function wakeLockOn(){
@@ -2001,6 +2033,81 @@ async function wakeLockOn(){
   finally{ wakeReq = false; }
 }
 function wakeLockOff(){ try{ wakeLock?.release(); }catch(e){} wakeLock = null; }
+
+/* ================= PAUZA MEZI SÉRIEMI ================= */
+/* ✓ série spustí stopky. Volitelný cíl (uiStav.pauzaCil, s, 0 = bez cíle): po dosažení zvuk, vibrace, zelená a přetah. */
+const PAUZA_MAX_MS = 15 * 60000, PAUZA_CIL_MAX = 600, PAUZA_CIL_DEF = 90;
+let pzAudio = null;
+function cilPauzy(){
+  const c = uiStav.pauzaCil;
+  return typeof c === "number" && Number.isFinite(c) ? Math.min(PAUZA_CIL_MAX, Math.max(0, Math.round(c / 15) * 15)) : PAUZA_CIL_DEF;
+}
+function pauzaZvukPriprav(){   /* iOS: AudioContext jen z gesta uživatele (klepnutí na ✓) */
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!pzAudio) pzAudio = new AC();
+    if(pzAudio.state === "suspended") pzAudio.resume?.();
+  }catch(e){ pzAudio = null; }
+}
+function pauzaSignal(){
+  try{ navigator.vibrate?.([200, 100, 200]); }catch(e){}
+  try{
+    const a = pzAudio; if(!a || a.state !== "running") return;
+    [0, 0.25].forEach(d => {
+      const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + d;
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.2);
+    });
+  }catch(e){}
+}
+function pauzaStart(cvikId, i){
+  if(rezim !== "trenink" || !aktivni) return;
+  const vse = aktivni.cviky.every(c => c.skip || jeKardio(c.cvikId) || (aktivni.done[c.cvikId] || 0) >= c.serie);
+  if(vse){ pauzaStop(); return; }   /* poslední série tréninku: pauza netřeba */
+  aktivni.pauza = {t:ted(), c:cvikId, i, z:false};
+  ulozAktivni();
+  pauzaZvukPriprav();
+  renderPauza();
+}
+function pauzaZrus(cvikId, n){   /* zrušené odškrtnutí série, která pauzu spustila */
+  const p = aktivni?.pauza;
+  if(rezim === "trenink" && p && p.c === cvikId && n <= p.i) pauzaStop();
+}
+function pauzaStop(){
+  if(aktivni?.pauza){ delete aktivni.pauza; ulozAktivni(); }
+  renderPauza();
+}
+function pauzaCil(d){
+  uiStav.pauzaCil = Math.min(PAUZA_CIL_MAX, Math.max(0, cilPauzy() + d));
+  safeSet(KEY_UI, JSON.stringify(uiStav));
+  const p = aktivni?.pauza;
+  if(p){ const c = cilPauzy(); p.z = c > 0 && ted() - p.t >= c * 1000; ulozAktivni(); }   /* nový cíl: signál znovu až při jeho dosažení */
+  pauzaZvukPriprav();
+  renderPauza();
+}
+function renderPauza(){
+  const box = document.getElementById("trPauza"); if(!box) return;
+  const p = rezim === "trenink" && aktivni && vTreninku() ? aktivni.pauza : null;
+  if(p && ted() - p.t > PAUZA_MAX_MS){ delete aktivni.pauza; ulozAktivni(); box.classList.add("hidden"); return; }
+  box.classList.toggle("hidden", !p);
+  if(!p) return;
+  const ms = Math.max(0, ted() - p.t), cil = cilPauzy() * 1000, go = cil > 0 && ms >= cil;
+  if(go && !p.z){
+    p.z = true; ulozAktivni();
+    if(ms - cil < 5000 && document.visibilityState !== "hidden") pauzaSignal();   /* po návratu do appky už nepípat */
+  }
+  box.classList.toggle("go", go);
+  const tx = document.getElementById("trPzTx");
+  if(go){ if(!tx.querySelector(".tr-pz-lg")) tx.innerHTML = `▶ Jdi<span class="tr-pz-lg"> na to</span>`; }
+  else tx.textContent = `⏱ ${fmtCas(ms)}`;
+  document.getElementById("trPzC").textContent = !cil ? "bez cíle" : go ? `+${fmtCas(ms - cil)}` : `/ ${fmtCas(cil)}`;
+  document.getElementById("trPzBar").style.width = cil && !go ? (Math.max(0, 1 - ms / cil) * 100).toFixed(1) + "%" : "0%";
+  document.getElementById("trPzM").disabled = !cil;
+  document.getElementById("trPzP").disabled = cilPauzy() >= PAUZA_CIL_MAX;
+}
 function planAktivni(){
   const t = aktivni && treninky.find(x => x.id === aktivni.tid);
   if(!t && aktivni){ aktivni = null; ulozAktivni(); }
@@ -2074,6 +2181,7 @@ function serieKlik(cvikId, i){
     });
     el.classList.toggle("hot", n >= c.serie);
   }
+  if(!jeKardio(cvikId)){ if(n > pred) pauzaStart(cvikId, n - 1); else pauzaZrus(cvikId, n); }
   if(!jeKardio(cvikId) && n > pred && Array.isArray(c.sady) && c.sady[i] && i < n){
     const x = c.sady[i];
     const klic = (rezim === "zapis" ? "z" : String(R.t0)) + ":" + cvikId;
