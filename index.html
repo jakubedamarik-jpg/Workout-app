@@ -744,6 +744,16 @@
   .tx-zm{display:flex; flex-direction:column; align-items:center; line-height:1.1}
   .tx-zm small{color:var(--muted); font-size:10.5px; font-weight:600; margin-top:2px}
   .lb-akce:empty{display:none}
+  .lb-video:empty{display:none}
+  .lb-video{margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:8px}
+  .lb-vid-btn{min-height:48px; padding:11px 20px; font-size:15.5px}
+  .lb-vid-frame{width:min(340px,100%); background:#fff; border-radius:14px; overflow:hidden}
+  .lb-vid-frame iframe{display:block; width:100%; aspect-ratio:9/19; height:auto; border:0}   /* reel 9:16 + hlavička a patička embedu */
+  .lb-vid-nav{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center}
+  .lb-vid-nav .chip{min-height:40px}
+  .lb-vid-link{display:inline-flex; align-items:center; min-height:44px; padding:0 8px; font-weight:600; color:var(--accent2); text-decoration:none}
+  .lb-vid-off{color:var(--muted); font-size:13.5px}
+  .lb-vid-src{color:var(--muted); font-size:12px}
   .lb-akce{margin-top:14px}
   .lb-akce-btn{min-height:50px; padding:12px 22px; font-size:16px}
   .iconbtn.on{border-color:var(--accent); color:var(--accent2)}
@@ -889,13 +899,14 @@
     </div>
   </section>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <button class="iconbtn lb-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+  <div class="lightbox" id="lightbox" onclick="zavriLightbox()">
+    <button class="iconbtn lb-close" onclick="zavriLightbox()">✕</button>
     <div class="lb-inner" onclick="event.stopPropagation()">
       <div class="lb-imgs" id="lbImgs"></div>
       <div class="lb-cap" id="lbCap"></div>
       <div class="lb-sub" id="lbSub"></div>
       <div class="lb-akce" id="lbAkce"></div>
+      <div class="lb-video" id="lbVideo"></div>
       <div class="lb-tech" id="lbTech"></div>
     </div>
   </div>
@@ -3286,8 +3297,38 @@ function zavriPicker(){
 }
 
 /* ================= LIGHTBOX ================= */
+/* Videa cviků: Instagram @demicstory, jen odkaz a oficiální embed (nic se nestahuje).
+   Párování: dev/ig_parovani.md. Hodnota = shortcode příspěvku (instagram.com/p/<kód>/). */
+const VIDEA = {2:["DfIH3jiCLRx","DeiZZePDopR"], 4:["DdeMg2Mgkqs","DehyiM9lX4D","Dc2HPwejNt0"], 6:["DdJGPKVlm5h"], 10:["DdYy7BECmmb","De1ZjBfDzns","DduqC2KFIDx"], 11:["DfPxQ0oDCb2","DdRhtaSibno","Df6F_cEDmtl"], 12:["DdcrEZEEwDa"], 13:["DeFZiNiiSdt","Dc9tLPzmhRw"], 15:["DcucVZuAKPK"], 16:["Dd8GAe-ErUe","DdgxEpXFbc2","Ddlw8TIgdtm"], 18:["Dedj03Sj1tv","DdJ-xx5gKrU"], 19:["DfYe-4gDJK2","DcMHPJMClu1","DexbNq5EYJ7"], 21:["DdysXFzlbdp"], 22:["DetDsIDj2BJ","Dd-OmPKjqO-","DdMUyD-jMcO"], 23:["DfSdqMlghO4","DfxPWCZjRh3"], 24:["DdguejiE3I5","Df_f-JoiCO1","DfOQsH5lGCx"], 25:["DeHQFGzHFNz","Dc09e_GFBFJ","DeUh6NyAjDy"], 26:["DepBzhvE4_2","DdMXD2MFYqT","DfxHOMNCP17"], 28:["DcucOlElWkO"], 29:["DcwGEcSju73"], 30:["DdxCeykkkxc"], 31:["DfxdHIekYn3","Ddys5MMjzO5","DfgKw8oiplt"], 33:["Dd4OIDwmFSc"], 34:["DfIGhzhjnNf"], 39:["DdeHwNGjfXU","Dd4OIDwmFSc","DeDW8oAArql"], 41:["DfYeQE5odDl","De77WaXAiXd","DealeDmDDmW"], 44:["DevHaQiDima"], 48:["DfbU-HMCFxf"], 50:["Dd8DfWkCL5k"], 54:["DdQKYT1FWbU","Dcte6PPDXTg"], 60:["Dc8-3IHlC6q"], 64:["DeNqKFAgSqK","Dfkcb9mnL7C","DeNhzqODyiP"], 111:["DcMOngFiuTe"], 125:["DeQq6x7gGvN"], 143:["DdW2w6AjrEf"], 151:["DdcqY_eiRo1"], 167:["Df44gYBCZdU"], 171:["DecZWCMj2ql","Dc2F1aEDDBH"], 186:["DdY0T1AFk_1"], 195:["Dd4fGmcjxfD"], 208:["DgFysdtgaxI"], 374:["Dd__PLEAS8a"], 375:["Dfnw_ogjrnY","DgWQQQkCPf8"]};
+const VIDEA_ZDROJ = "demicstory";
+const VIDEO_KOD_OK = /^[\w-]{5,20}$/;
+function videaCviku(id){
+  const L = Object.prototype.hasOwnProperty.call(VIDEA, id) ? VIDEA[id] : null;
+  return Array.isArray(L) ? L.filter(k => typeof k === "string" && VIDEO_KOD_OK.test(k)).slice(0, 3) : [];
+}
+function renderLbVideo(cvikId, i){
+  const box = document.getElementById("lbVideo"), L = videaCviku(cvikId), id = Number(cvikId);
+  if(!L.length || !Number.isInteger(id)){ box.innerHTML = ""; return; }
+  if(i == null || !L[i]){
+    box.innerHTML = `<button class="btn lb-vid-btn" onclick="lbVideo(${id},0)">▶ Video (Instagram)${L.length > 1 ? ` · ${L.length}` : ""}</button>`;
+    return;
+  }
+  const k = L[i], url = `https://www.instagram.com/p/${k}/`;
+  const online = navigator.onLine !== false;
+  box.innerHTML = (online
+      ? `<div class="lb-vid-frame"><iframe src="${url}embed/" title="Video cviku z Instagramu" loading="lazy" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : `<div class="lb-vid-off">Bez připojení se video nenačte. Otevři ho v Instagramu.</div>`)
+    + `<div class="lb-vid-nav">${L.length > 1 ? L.map((_, j) => `<button class="chip ${j === i ? "on" : ""}" onclick="lbVideo(${id},${j})">Video ${j + 1}</button>`).join("") : ""}`
+    + `<a class="lb-vid-link" href="${url}" target="_blank" rel="noopener noreferrer">Otevřít v Instagramu ↗</a></div>`
+    + `<div class="lb-vid-src">Zdroj: @${VIDEA_ZDROJ}</div>`;
+}
+function lbVideo(id, i){ renderLbVideo(id, i); }
+function zavriLightbox(){
+  document.getElementById("lightbox").classList.remove("open");
+  document.getElementById("lbVideo").innerHTML = "";   /* zastaví přehrávání */
+}
 let lbAkceFn = null;
-function lbAkceKlik(){ const f = lbAkceFn; lbAkceFn = null; document.getElementById("lightbox").classList.remove("open"); if(f) f(); }
+function lbAkceKlik(){ const f = lbAkceFn; lbAkceFn = null; zavriLightbox(); if(f) f(); }
 function openLightbox(cvikId, akce){
   const cv = CVIK_MAP[cvikId]; if(!cv) return;
   lbAkceFn = akce && typeof akce.f === "function" ? akce.f : null;
@@ -3297,6 +3338,7 @@ function openLightbox(cvikId, akce){
      <img src="${imgUrl(cv,1)}" alt="" onerror="this.style.display='none'">` : "";
   document.getElementById("lbCap").textContent = cv.n;
   document.getElementById("lbSub").textContent = cv.p + " · " + cv.t;
+  renderLbVideo(cvikId);
   const th = TECHNIKA[cvikId];
   document.getElementById("lbTech").innerHTML = !th ? "" : `
     <div class="lb-card ok"><h4>✅ Správný postup</h4>
@@ -3308,7 +3350,7 @@ function openLightbox(cvikId, akce){
 document.addEventListener("keydown", e=>{
   if(e.key==="Escape"){
     const lb = document.getElementById("lightbox");
-    if(lb.classList.contains("open")){ lb.classList.remove("open"); return; }
+    if(lb.classList.contains("open")){ zavriLightbox(); return; }
     if(document.getElementById("importWrap").classList.contains("open")){ zavriImport(); return; }
     zavriPicker();
   }
