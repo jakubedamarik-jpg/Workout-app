@@ -307,6 +307,9 @@
   .tip-badges{display:flex; flex-wrap:wrap; gap:5px}
   .tip-tag{font-size:12.5px; font-weight:700}
   .tip-tag.ok{color:var(--ok)} .tip-tag.warn{color:#fbbf24}
+  .tip-zdroj{color:var(--muted); font-size:12.5px}
+  .imp-zdroj{display:inline-flex; align-items:center; min-height:44px; margin-top:4px; font-size:13.5px; font-weight:600; color:var(--accent, #f97316); text-decoration:none}
+  .imp-zdroj.hidden{display:none}
   .empty-tip{margin-top:16px}
   .imp-hero{flex:none}
   .imp-title{font-size:23px; font-weight:800; line-height:1.2; word-break:break-word}
@@ -926,6 +929,7 @@
         <div class="imp-title" id="impTitle"></div>
         <div class="imp-meta" id="impMeta"></div>
         <div class="imp-note hidden" id="impNote"></div>
+        <a class="imp-zdroj hidden" id="impZdroj" target="_blank" rel="noopener noreferrer"></a>
       </div>
       <div class="imp-hint hidden" id="impHint">
         <span>Používáš appku z plochy? Odkaz se otevřel v Safari, které má vlastní úložiště. Zkopíruj odkaz, otevři appku a dej <b>Importovat</b>.</span>
@@ -3430,6 +3434,9 @@ function ukazNahled(d, kod){
     (d.neznamych ? ` · ${d.neznamych} neznámé cviky přeskočeny` : "");
   const note = document.getElementById("impNote");
   note.textContent = d.pozn; note.classList.toggle("hidden", !d.pozn);
+  const zd = document.getElementById("impZdroj");
+  if(impZTipu && d.url){ zd.href = d.url; zd.textContent = "📷 Otevřít příspěvek @" + d.zdroj + " na Instagramu ↗"; zd.classList.remove("hidden"); }
+  else { zd.removeAttribute("href"); zd.textContent = ""; zd.classList.add("hidden"); }
   document.getElementById("impHint").classList.toggle("hidden", !(kod && jeIOS() && !jeZPlochy()));
   document.getElementById("impList").innerHTML = d.cviky.map((c,i)=>{
     const cv = CVIK_MAP[c.cvikId];
@@ -3495,7 +3502,7 @@ window.addEventListener("hashchange", zkontrolujHash);
 /* ================= DOPORUČENÝ TRÉNINK ================= */
 /* Šablony admina. Formát: {id, k:kategorie, n:název, pozn, c:[[cvikId, série, opakování]]}.
    Nová šablona: sestav trénink v appce → Sdílet → odkaz převést (dekodujTrenink) sem. */
-const TIP_KAT = [["full","Full body"],["push","Push"],["pull","Pull"],["nohy","Nohy"],["ruce","Ruce"],["prsa","Prsa"],["zada","Záda"]];
+const TIP_KAT = [["full","Full body"],["upper","Upper"],["push","Push"],["pull","Pull"],["nohy","Nohy"],["ruce","Ruce"],["prsa","Prsa"],["zada","Záda"]];
 const SABLONY = [
   {id:"full-a", k:"full", n:"Full body A", pozn:"Celé tělo. 2–3× týdně, pauzy 90–120 s.",
    c:[[31,3,"8"],[11,3,"8"],[22,3,"10"],[2,3,"10"],[38,3,"10"],[64,3,"45 s"]]},
@@ -3513,10 +3520,28 @@ const SABLONY = [
    c:[[11,4,"8"],[14,3,"10"],[20,3,"10"],[18,3,"12"],[16,3,"12"]]},
   {id:"zada", k:"zada", n:"Záda", pozn:"Šířka i tloušťka zad.",
    c:[[24,4,"8"],[22,3,"8"],[25,3,"10"],[26,3,"10"],[151,3,"12"],[29,3,"12"],[30,3,"12"]]},
+  /* @bluebro.fit (Instagram), převzato 30. 11. 2026, viz dev/ig_bluebro.json */
+  {id:"bb-push", k:"push", n:"PPL: Push", zdroj:"bluebro.fit", url:"https://www.instagram.com/p/DgMZBBWlSjC/",
+   pozn:"2–3 těžké série. Základní cviky 6–10 opak., izolace 8–12. Program PPL 2× týdně, každý týden přidat váhu.",
+   c:[[14,3,"6-10"],[7,3,"6-10"],[20,3,"6-10"],[16,3,"8-12"],[208,3,"8-12"],[107,3,"8-12"]]},
+  {id:"bb-pull", k:"pull", n:"PPL: Pull", zdroj:"bluebro.fit", url:"https://www.instagram.com/p/DgMZBBWlSjC/",
+   pozn:"2–3 těžké série. Základní cviky 6–10 opak., izolace 8–12. Program PPL 2× týdně, každý týden přidat váhu.",
+   c:[[25,3,"6-10"],[155,3,"6-10"],[26,3,"6-10"],[106,3,"8-12"],[186,3,"8-12"],[345,3,"8-12"]]},
+  {id:"bb-legs", k:"nohy", n:"PPL: Legs", zdroj:"bluebro.fit", url:"https://www.instagram.com/p/DgMZBBWlSjC/",
+   pozn:"2–3 těžké série. Základní cviky 6–10 opak., izolace 8–12. Program PPL 2× týdně, každý týden přidat váhu.",
+   c:[[34,3,"6-10"],[38,3,"6-10"],[39,3,"8-12"],[172,3,"8-12"],[43,3,"8-12"],[44,3,"8-12"]]},
+  {id:"bb-upper", k:"upper", n:"Upper day", zdroj:"bluebro.fit", url:"https://www.instagram.com/p/DgXJlUrmKx-/",
+   pozn:"Horní polovina těla, 1 cvik na sval: prsa, ramena, šířka zad, trapézy, triceps, biceps. 2–3 těžké série.",
+   c:[[17,3,"6-10"],[2,3,"6-10"],[25,3,"6-10"],[143,3,"6-10"],[54,3,"8-12"],[186,3,"8-12"]]},
+  {id:"bb-full", k:"full", n:"Full body 3× týdně", zdroj:"bluebro.fit", url:"https://www.instagram.com/p/DgUl0-RGFBE/",
+   pozn:"10 cviků, každý sval jednou. 1–2 série, pokaždé překonat minulý trénink.",
+   c:[[17,2,"6-10"],[2,2,"6-10"],[107,2,"8-12"],[25,2,"6-10"],[143,2,"6-10"],[195,2,"8-12"],[54,2,"8-12"],[39,2,"8-12"],[40,2,"8-12"],[44,2,"8-12"]]},
 ];
+const SABLONA_URL_OK = /^https:\/\/www\.instagram\.com\/p\/[\w-]{5,20}\/$/;
 let tipKat = "dop", impZTipu = false;
 function sablonaData(sb){
-  return {nazev:sb.n, pozn:sb.pozn || "", neznamych:0,
+  return {nazev:sb.n, pozn:(sb.pozn || "") + (sb.zdroj ? (sb.pozn ? " " : "") + "Zdroj: Instagram @" + sb.zdroj + "." : ""), neznamych:0,
+    zdroj:sb.zdroj || "", url:sb.zdroj && SABLONA_URL_OK.test(sb.url || "") ? sb.url : "",
     cviky:sb.c.filter(([id]) => CVIK_MAP[id] && !CVIK_MAP[id].skryt)
       .map(([cvikId, serie, opak]) => ({cvikId, serie:Math.min(12, Math.max(1, serie)), opak:String(opak), vaha:"", pozn:""}))};
 }
@@ -3561,6 +3586,7 @@ function renderTip(){
     return `<button class="tip-item" onclick="vyberSablonu('${sb.id}')">
       <span class="tip-t"><b>${esc(sb.n)}</b><span class="tip-meta">${d.cviky.length} ${sklonCvik(d.cviky.length)} · ${serie} ${sklonSerie(serie)}</span></span>
       ${sb.pozn ? `<span class="tip-pozn">${esc(sb.pozn)}</span>` : ""}
+      ${sb.zdroj ? `<span class="tip-zdroj">📷 Zdroj: @${esc(sb.zdroj)}</span>` : ""}
       <span class="tip-badges">${partie.map(p => `<span class="badge"><span class="dot" style="background:var(--c-${SLUG[p]})"></span>${esc(p)}</span>`).join(" ")}</span>
       ${tag}
     </button>`;
