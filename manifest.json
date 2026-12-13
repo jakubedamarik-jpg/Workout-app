@@ -1,7 +1,7 @@
 {
-  "name": "Tréninky — posilovna",
-  "short_name": "Tréninky",
-  "description": "Tvoje tréninky a databáze cviků, vše uložené v telefonu.",
+  "name": "Repka",
+  "short_name": "Repka",
+  "description": "Tvoje tréninky do posilovny, regenerace svalů a progres. Vše uložené v telefonu.",
   "lang": "cs",
   "dir": "ltr",
   "start_url": "./",

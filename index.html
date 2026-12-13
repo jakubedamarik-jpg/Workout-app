@@ -7,17 +7,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tréninky">
+<meta name="apple-mobile-web-app-title" content="Repka">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="description" content="Moje tréninky do posilovny – cviky, série, opakování a váhy. Otevři odkaz a ulož si trénink k sobě.">
+<meta name="description" content="Repka: tréninky do posilovny – cviky, série, opakování a váhy. Otevři odkaz a ulož si trénink k sobě.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tréninky — posilovna">
+<meta property="og:title" content="Repka — tréninky do posilovny">
 <meta property="og:description" content="Sdílený trénink do posilovny. Otevři a ulož si ho jedním klepnutím.">
 <meta property="og:image" content="https://jakubedamarik-jpg.github.io/Workout-app/icon-512.png">
 <meta name="twitter:card" content="summary">
-<title>Tréninky — posilovna</title>
+<title>Repka — tréninky do posilovny</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,9 +28,9 @@
     --border:#171C28; --border2:#2A3142;
     --text:#ffffff; --muted:#8790A3;
     --accent:#2F5BFF; --accent2:#7D9BFF; --grad:#2F5BFF; --up:#3DDC84; --warn:#F2C14E; --warm:#FF7A3D;
-    --danger:#FF5A5F; --ok:#2F5BFF; --radius:14px;
-    --c-ramena:#f59e0b; --c-prsa:#ef4444; --c-zada:#3b82f6; --c-nohy:#22c55e;
-    --c-biceps:#a855f7; --c-triceps:#ec4899; --c-bricho:#14b8a6; --c-predlokti:#eab308;
+    --danger:#FF5A5F; --ok:#3DDC84; --radius:14px;
+    --c-ramena:#D9B36C; --c-prsa:#D68FB0; --c-zada:#7D9BFF; --c-nohy:#6CC4B8;
+    --c-biceps:#A98BFF; --c-triceps:#C58BE0; --c-bricho:#9FB4C9; --c-predlokti:#B8A88A;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
@@ -499,7 +499,7 @@
   @media(max-width:419px){ .ed-head .sh-t{display:none} .ed-head .share-btn{padding:8px 11px} }
 
   /* ---------- relace tréninku, zápis, běh ---------- */
-  :root{--c-kardio:#06b6d4}
+  :root{--c-kardio:#5FB7D9}
   .tr-act{display:flex; justify-content:space-between; gap:8px; margin-top:8px; padding-top:2px; border-top:1px solid rgba(255,255,255,.06)}
   .tr-lnk{min-height:44px; padding:8px 4px; font-size:13.5px; font-weight:600; color:var(--muted)}
   .tr-lnk.danger{color:var(--danger)}
@@ -792,6 +792,95 @@
   .topbar{border-bottom-color:var(--border)}
   .st-txt b{font-family:Archivo,sans-serif; font-stretch:72%; font-weight:900; font-size:26px; text-transform:uppercase; line-height:1.05}
   .wcard h3{font-size:18px}
+
+  /* ===== Patch N · Repka: rozložení domovské obrazovky ===== */
+  .list-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:nowrap}
+  .lh-streak{font-size:13px; font-weight:700; color:var(--up); white-space:nowrap}
+  .sekce{margin:18px 0 10px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); font-family:inherit}
+  .lh-foot{margin:18px 0 0; text-align:center; color:var(--muted); font-size:12px}
+  #viewList{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* kalendář týdne */
+  .kal-head{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+  .kal-t{flex:1 1 auto; min-width:0}
+  .kal-t b{display:block; font-size:15px; font-weight:700}
+  .kal-t span{display:block; font-size:12.5px; color:var(--muted)}
+  .kal-nav{width:44px; height:44px; font-size:20px}
+  .kal-wk{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:5px}
+  .kal-d{height:54px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    background:var(--card2); color:var(--muted); border:2px solid transparent; font:inherit; cursor:pointer; padding:0}
+  .kal-d span{font-size:10.5px; opacity:.8}
+  .kal-d b{font-size:15px; font-variant-numeric:tabular-nums}
+  .kal-d.kal-on{background:var(--up); color:#05070D}
+  .kal-d.kal-dnes{border-color:var(--accent); color:#fff}
+  .kal-d.kal-dnes.kal-on{color:#05070D}
+  .kal-d:disabled{background:none; opacity:.45; cursor:default}
+  .kal-d i{font-style:normal; font-size:9px; font-weight:800; line-height:1}
+  .kal .st-hist{margin-top:10px}
+  /* karta Regenerace a Progres: vždy rozbalená, stejná postava v obou záložkách */
+  .mapa > summary{cursor:default; pointer-events:none}
+  .mapa > summary .chev{display:none}
+  .mp-tabs{pointer-events:auto}
+  .mp-big{display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap; margin:4px 0 8px; min-height:44px}
+  .mp-big b{font-family:Archivo,sans-serif; font-weight:900; font-size:38px; line-height:1; font-variant-numeric:tabular-nums}
+  .mp-big span{font-size:13px; color:var(--muted)}
+  .mp-big .up, .mp-big em.up{color:var(--up)} .mp-big .down, .mp-big em.down{color:var(--danger)} .mp-big .same{color:var(--muted)}
+  .mp-big em{font-style:normal; font-weight:700}
+  .mp-big .rg{color:#FF5A5F}
+  /* regenerace: jedna korálová ve 3 silách */
+  .sv-map path.rg1{fill:#5E3038} .sv-map path.rg2{fill:#B0464C} .sv-map path.rg3{fill:#FF5A5F}
+  .rg-d1{background:#5E3038} .rg-d2{background:#B0464C} .rg-d3{background:#FF5A5F}
+  /* progres: nový cvik šedě, ne modře */
+  .pg-row.new .pg-z{color:var(--muted)} .pg-row.new .pg-pill{background:rgba(135,144,163,.14); color:var(--muted)} .pg-row.new .pg-bar b{background:rgba(255,255,255,.28); opacity:1}
+  .ak-dot{background:var(--accent)}
+  /* karta tréninku: čistá, klepnutím detail */
+  .wcard .wc-go{font-size:12px; font-weight:700; color:var(--accent2)}
+  .ed-more{display:flex; gap:8px; margin-top:14px}
+  .ed-more .btn{flex:1}
+  .btn.danger-o{color:var(--danger); border-color:rgba(255,90,95,.35)}
+  /* CVIČIT u palce */
+  .cv-bar{position:fixed; left:0; right:0; bottom:0; z-index:38; max-width:720px; margin:0 auto;
+    padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--border)}
+  .cv-split{display:flex; gap:2px}
+  .cv-go{flex:1 1 auto; min-width:0; text-align:left; background:var(--accent); color:#fff; border-radius:14px 0 0 14px; padding:10px 16px; min-height:56px}
+  .cv-go b{display:block; font-family:Archivo,sans-serif; font-stretch:80%; font-weight:900; font-size:22px; letter-spacing:1px; text-transform:uppercase; line-height:1.1}
+  .cv-go span{display:block; font-size:13px; opacity:.88; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cv-more{flex:none; width:58px; background:var(--accent); color:#fff; border-radius:0 14px 14px 0; display:flex; align-items:center; justify-content:center}
+  .cv-more svg{transition:transform .15s} .cv-more[aria-expanded=true] svg{transform:rotate(180deg)}
+  .cv-go:active, .cv-more:active{opacity:.8}
+  .cv-ov{position:fixed; inset:0; z-index:37; background:rgba(0,0,0,.55)}
+  .cv-menu{background:var(--card2); border:1px solid var(--border2); border-radius:14px; padding:6px; margin-bottom:10px;
+    max-height:min(62vh, 520px); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column}
+  .cv-menu .cv-l{font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); padding:8px 10px 4px}
+  .cv-i{display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; padding:11px 10px; border-radius:10px; min-height:44px; width:100%}
+  .cv-i:hover{background:rgba(255,255,255,.05)}
+  .cv-i small{flex:none; font-size:12px; color:var(--muted)}
+  .cv-i.acc{color:var(--accent2); font-weight:600}
+  .cv-sep{height:1px; background:var(--border2); margin:4px 0}
+  .cv-row{display:flex; gap:6px; padding:4px}
+  .cv-row .btn{flex:1; min-height:44px; padding:8px 6px}
+  .cv-menu .st-sporty{display:flex; flex-wrap:wrap; gap:6px; padding:4px}
+  body.cv-open{overflow:hidden}
+  @media(min-width:920px){ .cv-bar{bottom:16px; border:1px solid var(--border); border-radius:18px; padding:10px 12px} }
+  /* den z kalendáře */
+  .den-ov{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.6)}
+  .den-sheet{position:fixed; left:0; right:0; bottom:0; z-index:61; max-width:720px; margin:0 auto; background:var(--card);
+    border-top:1px solid var(--border2); border-radius:22px 22px 0 0; padding:10px 16px calc(20px + env(safe-area-inset-bottom));
+    max-height:80vh; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:10px}
+  .den-grab{width:40px; height:4px; border-radius:2px; background:var(--border2); align-self:center}
+  .den-h{display:flex; align-items:center; gap:10px}
+  .den-h b{flex:1; font-size:17px}
+  .den-z{background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px}
+  .den-zh{display:flex; justify-content:space-between; gap:10px}
+  .den-zh span{color:var(--muted); font-size:12.5px; white-space:nowrap}
+  .den-akce{display:flex; gap:6px; flex-wrap:wrap}
+  .den-akce .btn, .den-akce .st-din{flex:1; min-height:44px}
+  .den-l{font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-top:4px}
+  .den-tl{display:flex; flex-wrap:wrap; gap:6px}
+  .den-tl .btn{min-height:44px}
+  .den-pr{color:var(--muted); font-size:13px}
+  body.den-on{overflow:hidden}
+  .toast{z-index:300}
+  body:has(#viewList:not(.hidden)) .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -805,20 +894,17 @@
 <div class="app">
 
   <div class="topbar">
-    <div class="logo"><span class="ic"></span> Tréninky</div>
+    <div class="logo"><span class="ic"></span> Repka</div>
     <div class="hint">Vše se ukládá automaticky<br>do tohoto prohlížeče</div>
   </div>
 
   <!-- ============ VIEW: SEZNAM ============ -->
   <section id="viewList">
     <div class="list-head">
-      <h1><span class="h1-ic" aria-hidden="true"></span>Moje tréninky</h1>
-      <div class="lh-btns">
-        <button class="btn" onclick="otevriImport()">Importovat</button>
-        <button class="btn" onclick="otevriTip()">Doporučit</button>
-        <button class="btn primary" onclick="novyTrenink()">＋ Nový trénink</button>
-      </div>
+      <h1><span class="h1-ic" aria-hidden="true"></span>Repka</h1>
+      <span class="lh-streak" id="lhStreak"></span>
     </div>
+    <div class="streak kal hidden" id="streakBox"></div>
     <div class="aktivni hidden" id="aktivniBox"></div>
     <div class="pgm hidden" id="progresBox" role="region" aria-label="Progres po tréninku"></div>
     <details class="mapa hidden" id="mapaBox" ontoggle="mapaToggle(this)">
@@ -826,13 +912,27 @@
       <div class="mp-body">
         <div class="mp-tabs" role="tablist"><button role="tab" id="mpTabRg" onclick="mapaTab('rg')">Regenerace</button><button role="tab" id="mpTabPg" onclick="mapaTab('pg')">Progres</button></div>
         <div class="mp-per hidden" id="mapaObd"></div>
+        <div class="mp-big" id="mapaBig" aria-live="polite"></div>
         <div class="sv-map mp-map" id="mapaMap"></div>
         <div class="sv-legend" id="mapaLeg"></div>
         <div class="mp-list" id="mapaList"></div>
       </div>
     </details>
-    <div class="streak hidden" id="streakBox"></div>
+    <h2 class="sekce" id="wgridHead">Moje tréninky</h2>
     <div id="wgrid"></div>
+    <p class="lh-foot">Vše se ukládá automaticky do tohoto prohlížeče.</p>
+    <!-- CVIČIT dole u palce: position fixed uvnitř #viewList (bez transformovaných předků), schová se s pohledem -->
+    <div class="cv-bar" id="cvBar">
+      <div class="cv-menu hidden" id="cvMenu" role="menu" aria-label="Vyber trénink"></div>
+      <div class="cv-split">
+        <button class="cv-go" id="cvGo" onclick="cvStart()"><b id="cvGoT">Cvičit</b><span id="cvGoS"></span></button>
+        <button class="cv-more" id="cvMore" onclick="cvMenuToggle()" aria-label="Jiný trénink a další možnosti" aria-expanded="false" aria-controls="cvMenu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="cv-ov hidden" id="cvOv" onclick="cvZavri()"></div>
+    <!-- den z kalendáře -->
+    <div class="den-ov hidden" id="denOv" onclick="zavriDen()"></div>
+    <div class="den-sheet hidden" id="denSheet" role="dialog" aria-modal="true" aria-labelledby="denTit"></div>
   </section>
 
   <!-- ============ VIEW: EDITOR ============ -->
@@ -868,6 +968,10 @@
         <div class="done hidden" id="doneBox">
           <div class="done-info" id="doneInfo"></div>
           <button class="btn ok-o zp-btn" id="edZapis" onclick="zacniZapis(aktualniId)">Zapsat odcvičený trénink</button>
+        </div>
+        <div class="ed-more">
+          <button class="btn" onclick="duplikuj(aktualniId)">Duplikovat</button>
+          <button class="btn danger-o" onclick="smazZEditoru()">Smazat trénink</button>
         </div>
       </div>
 
@@ -1597,7 +1701,7 @@ function ukazSeznam(){
   window.scrollTo(0,0);
 }
 function otevri(id){
-  zavriPicker();
+  zavriPicker(); cvZavri(); zavriDen();
   altOtevreno = null; altPuvodni = null;
   aktualniId = id;
   opustTrenink();
@@ -1622,7 +1726,10 @@ function renderSeznam(){
   renderAktivni();
   renderStreak();
   renderMapa();
+  renderCvBar();
+  renderDen();
   const grid = document.getElementById("wgrid");
+  document.getElementById("wgridHead").classList.toggle("hidden", !treninky.length);
   if(!treninky.length){
     grid.className = "";
     grid.innerHTML = `<div class="empty"><div class="big"></div>
@@ -1639,22 +1746,13 @@ function renderSeznam(){
     const regen = regeneraceTextPlanu(t.cviky);
     const posl = historie.reduce((a,z)=> z.tid===t.id && (!a || z.d>a) ? z.d : a, "");
     const meta2 = [regen ? `regenerace ${regen}` : "", posl ? `✓ naposledy ${kdyText(posl)}` : ""].filter(Boolean).join(" · ");
-    return `<div class="wcard" style="animation-delay:${Math.min(idx*40,300)}ms" onclick="otevri('${t.id}')">
+    return `<div class="wcard" style="animation-delay:${Math.min(idx*40,300)}ms" onclick="otevri('${t.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')otevri('${t.id}')" aria-label="Otevřít trénink ${esc(t.nazev)||"Bez názvu"}">
       <h3>${esc(t.nazev)||"Bez názvu"}</h3>
       <div class="meta">${t.cviky.length} ${sklonCvik(t.cviky.length)} · ${serie} ${sklonSerie(serie)} · ${datum}</div>
       ${meta2 ? `<div class="meta2">${esc(meta2)}</div>` : ""}
       <div>${partie.map(p=>`<span class="badge"><span class="dot" style="background:var(--c-${SLUG[p]})"></span>${p}</span>`).join(" ")}</div>
       ${t.pozn ? `<div class="note">${esc(t.pozn)}</div>` : ""}
-      <div class="actions" onclick="event.stopPropagation()">
-        <button class="btn primary" style="flex:1" ${t.cviky.length ? "" : "disabled"} onclick="zacniTrenink('${t.id}')">${aktivni && aktivni.tid === t.id ? "Pokračovat" : "Cvičit"}</button>
-        <button class="btn ok-o" style="flex:1" ${t.cviky.length ? "" : "disabled"} onclick="zacniZapis('${t.id}')">Odcvičeno</button>
-      </div>
-      <div class="actions act-sec" onclick="event.stopPropagation()">
-        <button class="btn" style="flex:1" onclick="otevri('${t.id}')">Upravit</button>
-        <button class="iconbtn" title="Sdílet" aria-label="Sdílet trénink" onclick="sdilej('${t.id}')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-        <button class="iconbtn" title="Duplikovat" onclick="duplikuj('${t.id}')">⧉</button>
-        <button class="iconbtn danger" title="Smazat" aria-label="Smazat" onclick="smaz('${t.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
-      </div>
+      ${aktivni && aktivni.tid === t.id ? `<div class="wc-go">Probíhá · pokračuj tlačítkem dole</div>` : ""}
     </div>`;
   }).join("");
 }
@@ -1675,6 +1773,12 @@ function duplikuj(id){
   kopie.updated = Date.now();
   treninky.push(kopie); uloz(); renderSeznam();
   toast("Trénink zduplikován");
+}
+function smazZEditoru(){
+  const id = aktualniId; if(!id) return;
+  const pred = treninky.length;
+  smaz(id);
+  if(treninky.length < pred) ukazSeznam();
 }
 function smaz(id){
   const t = treninky.find(x=>x.id===id);
@@ -1884,29 +1988,168 @@ function smazZaznam(id){
   renderSeznam();
   toast("Záznam smazán");
 }
+const KAL_DNY = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
+let kalTyden = 0;   /* 0 = tento týden, -1 = minulý … */
+function kalPosun(n){ kalTyden = Math.min(0, Math.max(-520, kalTyden + n)); renderStreak(); }
+function kalNazev(po){
+  const k = new Date(po); k.setDate(k.getDate() + 6);
+  const o = {day:"numeric", month:"long"}, m1 = po.getMonth(), m2 = k.getMonth();
+  const rok = k.getFullYear() !== zIso(dnesISO()).getFullYear() ? " " + k.getFullYear() : "";
+  if(kalTyden === 0) return "Tento týden";
+  if(kalTyden === -1) return "Minulý týden";
+  return (m1 === m2 ? `${po.getDate()}. až ${k.toLocaleDateString("cs-CZ", o)}` : `${po.toLocaleDateString("cs-CZ", o)} až ${k.toLocaleDateString("cs-CZ", o)}`) + rok;
+}
 function renderStreak(){
   const box = document.getElementById("streakBox");
   box.classList.remove("hidden");
-  const beh = `<div class="st-kar"><button class="btn st-beh" onclick="zacniKardio(${BEH_ID})">Běh</button><button class="btn st-beh st-sport${sportOtevren ? " on" : ""}" onclick="sportRozbal()" aria-expanded="${sportOtevren}" aria-controls="stSporty">Sport ${sportOtevren ? "▴" : "▾"}</button><button class="btn st-beh" onclick="zacniText()">Text</button></div>${sportyHtml()}`;
-  if(!historie.length){
-    box.innerHTML = `<div class="st-main"><span class="st-fire off" aria-hidden="true"></span>
-      <div class="st-txt"><b>Streak zatím 0</b><span>Po tréninku klepni v plánu na Odcvičeno.</span></div></div>${beh}`;
-    return;
-  }
-  const s = streakInfo(historie, dnesISO());
+  const dnes = dnesISO();
+  const s = historie.length ? streakInfo(historie, dnes) : {streak:0, rekord:0, tento:0, ohrozen:false, zbyva:0};
+  document.getElementById("lhStreak").textContent = s.streak ? `${s.streak} ${sklonTyden(s.streak)} v řadě` : "";
+  const po = zIso(tydenKlic(dnes)); po.setDate(po.getDate() + 7 * kalTyden);
+  const pocty = {};
+  for(const z of historie) pocty[z.d] = (pocty[z.d] || 0) + 1;
+  const dny = KAL_DNY.map((w, i) => {
+    const d = new Date(po); d.setDate(d.getDate() + i);
+    const iso = isoZ(d), n = pocty[iso] || 0, bud = iso > dnes;
+    const popis = datumSlovy(iso, "long") + (n ? `, odcvičeno ${n}×` : "") + (iso === dnes ? ", dnes" : "");
+    return `<button class="kal-d${n ? " kal-on" : ""}${iso === dnes ? " kal-dnes" : ""}" ${bud ? "disabled" : `onclick="otevriDen('${iso}')"`} aria-label="${esc(popis)}"><span>${w}</span><b>${d.getDate()}</b>${n > 1 ? `<i>${n}×</i>` : ""}</button>`;
+  }).join("");
+  const vTydnu = historie.filter(z => tydenKlic(z.d) === isoZ(po)).length;
+  const sub = historie.length ? `${vTydnu}× odcvičeno · rekord ${s.rekord} ${sklonTyden(s.rekord)} v řadě`
+                              : "Klepni na den a zapiš, co jsi odcvičil.";
   const warn = s.ohrozen && s.zbyva <= STREAK_VAROVANI_DNI ? `<div class="st-warn" role="status">Streak v ohrožení. Tento týden zatím 0×. ${
     s.zbyva === 1 ? "Dnes poslední den." : s.zbyva <= 4 ? `Zbývají ${s.zbyva} dny.` : `Zbývá ${s.zbyva} dní.`}</div>` : "";
-  const rows = [...historie].sort((a, b) => b.d.localeCompare(a.d) || (b.ts || 0) - (a.ts || 0)).map(z => `<div class="st-row">
+  let hist = "";
+  if(historie.length){
+    const rows = [...historie].sort((a, b) => b.d.localeCompare(a.d) || (b.ts || 0) - (a.ts || 0)).map(z => `<div class="st-row">
       <button class="st-d st-dbtn" onclick="zmenDatum('${esc(z.id)}', this)" title="Změnit datum">${esc(datumSlovy(z.d, "short"))}</button>${z.s && Object.keys(z.s).length ? `<button class="st-n st-nbtn" onclick="ukazProgres('${esc(z.id)}')" title="Zobrazit progres">${esc(z.n)}</button>` : `<span class="st-n">${esc(z.n)}</span>`}
       <button class="iconbtn danger" onclick="smazZaznam('${esc(z.id)}')" title="Smazat záznam" aria-label="Smazat záznam">✕</button>
     </div>`).join("");
-  box.innerHTML = `<div class="st-main"><span class="st-fire${s.streak ? "" : " off"}" aria-hidden="true"></span>
-      <div class="st-txt"><b>${s.streak} ${sklonTyden(s.streak)} v řadě</b><span>rekord ${s.rekord} · tento týden ${s.tento}×</span></div></div>${beh}
-    ${warn}
-    <details class="st-hist"${histOtevrena ? " open" : ""} ontoggle="histOtevrena=this.open">
-      <summary><span class="chev" aria-hidden="true">›</span>Historie (${historie.length})</summary>
+    hist = `<details class="st-hist"${histOtevrena ? " open" : ""} ontoggle="histOtevrena=this.open">
+      <summary><span class="chev" aria-hidden="true">›</span>Celá historie (${historie.length})</summary>
       <div class="st-list">${rows}</div>
     </details>`;
+  }
+  box.innerHTML = `<div class="kal-head">
+      <button class="iconbtn kal-nav" onclick="kalPosun(-1)" aria-label="Předchozí týden">‹</button>
+      <div class="kal-t"><b>${esc(kalNazev(po))}</b><span>${esc(sub)}</span></div>
+      <button class="iconbtn kal-nav" onclick="kalPosun(1)" aria-label="Další týden" ${kalTyden >= 0 ? "disabled" : ""}>›</button>
+    </div>
+    <div class="kal-wk" role="group" aria-label="Dny v týdnu">${dny}</div>
+    ${warn}${hist}`;
+}
+/* ---------- den z kalendáře: oprava historie a zpětný zápis ---------- */
+let denOtevren = null;
+function otevriDen(iso){
+  if(!platneISO(iso) || iso > dnesISO()) return;
+  cvZavri();
+  denOtevren = iso;
+  renderDen();
+}
+function zavriDen(){
+  denOtevren = null;
+  document.getElementById("denSheet").classList.add("hidden");
+  document.getElementById("denOv").classList.add("hidden");
+  document.body.classList.remove("den-on");
+}
+function renderDen(){
+  const sh = document.getElementById("denSheet");
+  if(!denOtevren || document.getElementById("viewList").classList.contains("hidden")){ if(denOtevren) zavriDen(); return; }
+  const iso = denOtevren;
+  const Z = historie.filter(z => z.d === iso).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const zaz = Z.map(z => {
+    const t1 = casZaznamu(z), cas = Number.isFinite(t1) ? new Date(t1).toLocaleTimeString("cs-CZ", {hour:"2-digit", minute:"2-digit"}) : "";
+    const ma = z.s && Object.keys(z.s).length;
+    return `<div class="den-z"><div class="den-zh"><b>${esc(z.n)}</b><span>${esc(cas)}</span></div>
+      <div class="den-akce"><button class="btn" onclick="zmenDatum('${esc(z.id)}', this)">Změnit datum</button>${ma ? `<button class="btn" onclick="denProgres('${esc(z.id)}')">Progres</button>` : ""}<button class="btn danger-o" onclick="smazZaznam('${esc(z.id)}')">Smazat</button></div></div>`;
+  }).join("");
+  const plany = [...treninky].filter(t => t.cviky.length).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  sh.innerHTML = `<div class="den-grab" aria-hidden="true"></div>
+    <div class="den-h"><b id="denTit">${esc(datumSlovy(iso, "long"))}</b><button class="iconbtn" onclick="zavriDen()" aria-label="Zavřít">✕</button></div>
+    ${zaz || `<div class="den-pr">Tento den nic odcvičeno.</div>`}
+    <div class="den-l">Zapsat do tohoto dne</div>
+    <div class="den-tl">${plany.map(t => `<button class="btn" onclick="zapisNaDen('${esc(iso)}', 'plan', '${t.id}')">${esc(t.nazev || "Bez názvu")}</button>`).join("")}
+      <button class="btn" onclick="zapisNaDen('${esc(iso)}', 'kardio', ${BEH_ID})">Běh</button>${poradiSportu().map(id =>
+      `<button class="btn" onclick="zapisNaDen('${esc(iso)}', 'kardio', ${id})">${SPORT_KRATKE[id]}</button>`).join("")}</div>`;
+  sh.classList.remove("hidden");
+  document.getElementById("denOv").classList.remove("hidden");
+  document.body.classList.add("den-on");
+}
+function denProgres(id){ zavriDen(); ukazProgres(id); }
+function zapisNaDen(iso, typ, x){
+  if(!platneISO(iso) || iso > dnesISO()) return;
+  zavriDen();
+  if(typ === "plan") zacniZapis(x); else zacniKardio(Number(x));
+  if(!zapis) return;
+  zapis.d = iso; zapis.cas = vychoziCas(iso);
+  renderZpBar();
+}
+
+/* ---------- CVIČIT: dělené tlačítko u palce ---------- */
+let cvOtevreno = false;
+function unavaPlanu(cviky, F){
+  let max = 0, k = null;
+  for(const c of cviky || []) for(const x of svalyCviku(c.cvikId).p){ const f = F[x] || 0; if(f > max){ max = f; k = x; } }
+  return {max, k};
+}
+function posledniDenPlanu(tid){ return historie.reduce((a, z) => z.tid === tid && z.d > a ? z.d : a, ""); }
+/* odpočaté svaly první, pak nejdéle necvičený, pak nejméně unavený */
+function doporucenyPlan(){
+  const L = treninky.filter(t => t.cviky.length); if(!L.length) return null;
+  const F = historie.length ? unavaSvalu(historie, ted()) : {};
+  const R = L.map(t => ({t, u:unavaPlanu(t.cviky, F), p:posledniDenPlanu(t.id)}));
+  R.sort((a, b) => (a.u.max >= REGEN_PRAH) - (b.u.max >= REGEN_PRAH) || a.p.localeCompare(b.p) || a.u.max - b.u.max || (b.t.updated || 0) - (a.t.updated || 0));
+  return R[0];
+}
+let cvAkce = null;
+function renderCvBar(){
+  const akt = aktivni && treninky.find(x => x.id === aktivni.tid);
+  const T = document.getElementById("cvGoT"), S = document.getElementById("cvGoS");
+  if(akt){
+    cvAkce = () => ukazTrenink(); T.textContent = "Pokračovat"; S.textContent = akt.nazev || "Bez názvu";
+  }else{
+    const d = doporucenyPlan();
+    if(d){
+      const tid = d.t.id;
+      cvAkce = () => zacniTrenink(tid); T.textContent = "Cvičit";
+      S.textContent = `${d.t.nazev || "Bez názvu"} · ${d.u.max >= REGEN_PRAH ? `${SVAL_NAZEV[d.u.k] || d.u.k} ještě regeneruje` : "doporučeno, svaly odpočaté"}`;
+    }else{
+      cvAkce = () => otevriTip(); T.textContent = "Vybrat trénink"; S.textContent = "doporučené podle regenerace";
+    }
+  }
+  document.getElementById("cvGo").setAttribute("aria-label", `${T.textContent}: ${S.textContent}`);
+  if(cvOtevreno) renderCvMenu();
+}
+function cvStart(){ cvZavri(); if(cvAkce) cvAkce(); }
+function cvMenuToggle(){ if(cvOtevreno) cvZavri(); else { cvOtevreno = true; renderCvMenu(); } }
+function cvZavri(){
+  if(!cvOtevreno && document.getElementById("cvMenu").classList.contains("hidden")) return;
+  cvOtevreno = false; sportOtevren = false;
+  const m = document.getElementById("cvMenu"); m.classList.add("hidden"); m.innerHTML = "";
+  document.getElementById("cvOv").classList.add("hidden");
+  document.getElementById("cvMore").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("cv-open");
+}
+function cvKlik(fn){ cvZavri(); fn(); }
+function renderCvMenu(){
+  const m = document.getElementById("cvMenu");
+  const plany = [...treninky].filter(t => t.cviky.length).sort((a, b) => (posledniDenPlanu(b.id) || "").localeCompare(posledniDenPlanu(a.id) || "") || (b.updated || 0) - (a.updated || 0));
+  const moje = plany.map(t => {
+    const p = posledniDenPlanu(t.id), bezi = aktivni && aktivni.tid === t.id;
+    return `<button class="cv-i" role="menuitem" onclick="cvKlik(() => ${bezi ? "ukazTrenink()" : `zacniTrenink('${t.id}')`})"><b>${esc(t.nazev || "Bez názvu")}</b><small>${bezi ? "probíhá" : p ? esc(kdyText(p)) : "zatím necvičeno"}</small></button>`;
+  }).join("");
+  m.innerHTML = `${moje ? `<div class="cv-l">Moje tréninky</div>${moje}<div class="cv-sep"></div>` : ""}
+    <button class="cv-i" role="menuitem" onclick="cvKlik(otevriTip)"><b>Doporučené a předpřipravené</b><small>podle regenerace</small></button>
+    <div class="cv-sep"></div>
+    <div class="cv-l">Zapsat aktivitu</div>
+    <div class="cv-row st-kar"><button class="btn st-beh" onclick="cvKlik(() => zacniKardio(BEH_ID))">Běh</button><button class="btn st-beh st-sport${sportOtevren ? " on" : ""}" onclick="sportRozbal()" aria-expanded="${sportOtevren}" aria-controls="stSporty">Sport ${sportOtevren ? "▴" : "▾"}</button><button class="btn st-beh" onclick="cvKlik(zacniText)">Text</button></div>
+    ${sportyHtml()}
+    <div class="cv-sep"></div>
+    <div class="cv-row"><button class="btn" onclick="cvKlik(novyTrenink)">＋ Nový trénink</button><button class="btn" onclick="cvKlik(otevriImport)">Importovat</button></div>`;
+  m.classList.remove("hidden");
+  document.getElementById("cvOv").classList.remove("hidden");
+  document.getElementById("cvMore").setAttribute("aria-expanded", "true");
+  document.body.classList.add("cv-open");
 }
 
 /* ================= MAPA REGENERACE + REŽIM TRÉNINKU (UI) ================= */
@@ -1921,6 +2164,7 @@ function streakToast(prefix){
   toast(`${prefix} · série ${s.streak} ${sklonTyden(s.streak)}`);
 }
 function mapaToggle(el){
+  if(!el.open){ el.open = true; return; }   /* Repka: karta se nesbaluje */
   uiStav.mapa = el.open;
   safeSet(KEY_UI, JSON.stringify(uiStav));
   if(el.open) renderMapa();
@@ -1946,6 +2190,9 @@ function renderMapa(){
   document.getElementById("mapaSum").textContent = akt.length
     ? `${sklonSvalReg(akt.length)} · vše připraveno za ${textRegenerace(H[akt[0]])}`
     : "Vše zregenerováno ✓";
+  document.getElementById("mapaBig").innerHTML = akt.length
+    ? `<b class="rg">${esc(textRegenerace(H[akt[0]]))}</b><span>do plné regenerace</span>`
+    : `<b class="up">✓</b><span>vše odpočaté, můžeš naplno</span>`;
   box.classList.toggle("klid", !akt.length);
   if(!box.open) return;
   document.getElementById("mapaLeg").innerHTML = '<span><i class="rg-d3"></i>unavené</span><span><i class="rg-d2"></i>regenerují</span><span><i class="rg-d1"></i>skoro OK</span>';
@@ -2002,7 +2249,7 @@ function zacniTrenink(tid){
   ukazTrenink();
 }
 function zobrazRelaci(r){
-  zavriPicker();
+  zavriPicker(); cvZavri(); zavriDen();
   rezim = r;
   aktualniId = null;
   document.getElementById("viewList").classList.add("hidden");
@@ -2047,11 +2294,11 @@ function sportyHtml(){
   return `<div class="st-sporty" id="stSporty" role="group" aria-label="Vyber sport">${poradiSportu().map(id =>
     `<button class="btn st-sp" onclick="zacniSport(${id})">${SPORT_KRATKE[id]}</button>`).join("")}</div>`;
 }
-function sportRozbal(){ sportOtevren = !sportOtevren; renderStreak(); }
+function sportRozbal(){ sportOtevren = !sportOtevren; if(cvOtevreno) renderCvMenu(); }
 function zacniSport(id){
   if(!SPORTY.includes(id)) return;
   uiStav.sport = id; safeSet(KEY_UI, JSON.stringify(uiStav));
-  sportOtevren = false; renderStreak();
+  cvZavri();
   zacniKardio(id);
 }
 function zacniKardio(id){
@@ -2635,6 +2882,11 @@ function renderMapaProgres(box){
   document.getElementById("mapaSum").textContent = vse.length
     ? `Síla ${pgSipka(vse.reduce((x, y) => x + y, 0) / vse.length)} ${obdT}${rek ? ` · ${sklonRekord(rek)}` : ""}`
     : (kal ? `${sklonCvikuKal(kal)} v kalibraci · progres od 3. tréninku` : "Zatím žádné série se zápisem");
+  const lep = vse.filter(p => pctTrida(p) === "up").length, hor = vse.filter(p => pctTrida(p) === "down").length;
+  const prum = vse.length ? vse.reduce((x, y) => x + y, 0) / vse.length : null;
+  document.getElementById("mapaBig").innerHTML = prum != null
+    ? `<b class="${pctTrida(prum)}">${esc(pctText(prum))}</b><span>síla ${esc(obdT)}<br><em class="up">${lep} lepší</em> · <em class="down">${hor} horší</em>${rek ? ` · ${esc(sklonRekord(rek))}` : ""}</span>`
+    : `<span>${kal ? "" : "Progres se počítá ze sérií zapsaných v režimu Cvičit."}</span>`;
   if(!box.open) return;
   const obdEl = document.getElementById("mapaObd");
   obdEl.classList.remove("hidden");
@@ -3686,6 +3938,7 @@ function unavaSablony(sb, F){
   return {max, k};
 }
 function otevriTip(){
+  cvZavri();
   importData = null; importKod = null; impZTipu = false;
   tipKat = "dop";
   document.getElementById("impHead").textContent = "Doporučený trénink";
@@ -3745,7 +3998,7 @@ function toast(msg){
 /* ================= START ================= */
 swipeZavreni(document.getElementById("pickerTop"), document.querySelector(".picker"), zavriPicker);
 swipeZavreni(document.getElementById("importTop"), document.querySelector(".imp-sheet"), zavriImport);
-document.getElementById("mapaBox").open = uiStav.mapa !== false;
+document.getElementById("mapaBox").open = true;
 renderSeznam();
 setInterval(() => {   /* mapa regenerace se mění s časem */
   if(!document.getElementById("viewList").classList.contains("hidden")){ renderMapa(); renderAktivni(); }
