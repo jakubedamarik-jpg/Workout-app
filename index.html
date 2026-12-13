@@ -820,15 +820,12 @@
   .mapa > summary{cursor:default; pointer-events:none}
   .mapa > summary .chev{display:none}
   .mp-tabs{pointer-events:auto}
-  .mp-big{display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap; margin:4px 0 8px; min-height:44px}
-  .mp-big b{font-family:Archivo,sans-serif; font-weight:900; font-size:38px; line-height:1; font-variant-numeric:tabular-nums}
-  .mp-big span{font-size:13px; color:var(--muted)}
-  .mp-big .up, .mp-big em.up{color:var(--up)} .mp-big .down, .mp-big em.down{color:var(--danger)} .mp-big .same{color:var(--muted)}
-  .mp-big em{font-style:normal; font-weight:700}
-  .mp-big .rg{color:#FF5A5F}
+  .mp-big{text-align:center; font-size:13.5px; color:var(--muted); margin:2px 0 6px}
+  .mp-big:empty{display:none}
+  .mp-big em{font-style:normal; font-weight:700} .mp-big .up{color:var(--up)} .mp-big .down{color:var(--danger)}
   /* regenerace: jedna korálová ve 3 silách */
-  .sv-map path.rg1{fill:#5E3038} .sv-map path.rg2{fill:#B0464C} .sv-map path.rg3{fill:#FF5A5F}
-  .rg-d1{background:#5E3038} .rg-d2{background:#B0464C} .rg-d3{background:#FF5A5F}
+  .sv-map path.rg3{fill:#FF3B3B} .sv-map path.rg2{fill:#FFA59E} .sv-map path.rg1{fill:#6E2A31}
+  .rg-d3{background:#FF3B3B} .rg-d2{background:#FFA59E} .rg-d1{background:#6E2A31}
   /* progres: nový cvik šedě, ne modře */
   .pg-row.new .pg-z{color:var(--muted)} .pg-row.new .pg-pill{background:rgba(135,144,163,.14); color:var(--muted)} .pg-row.new .pg-bar b{background:rgba(255,255,255,.28); opacity:1}
   .ak-dot{background:var(--accent)}
@@ -840,22 +837,26 @@
   /* CVIČIT u palce */
   .cv-bar{position:fixed; left:0; right:0; bottom:0; z-index:38; max-width:720px; margin:0 auto;
     padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--border)}
-  .cv-split{display:flex; gap:2px}
-  .cv-go{flex:1 1 auto; min-width:0; text-align:left; background:var(--accent); color:#fff; border-radius:14px 0 0 14px; padding:10px 16px; min-height:56px}
+  .cv-go{width:100%; display:flex; align-items:center; gap:12px; text-align:left; background:var(--accent); color:#fff; border-radius:14px; padding:10px 18px; min-height:58px}
+  .cv-gt{flex:1 1 auto; min-width:0}
   .cv-go b{display:block; font-family:Archivo,sans-serif; font-stretch:80%; font-weight:900; font-size:22px; letter-spacing:1px; text-transform:uppercase; line-height:1.1}
-  .cv-go span{display:block; font-size:13px; opacity:.88; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .cv-more{flex:none; width:58px; background:var(--accent); color:#fff; border-radius:0 14px 14px 0; display:flex; align-items:center; justify-content:center}
-  .cv-more svg{transition:transform .15s} .cv-more[aria-expanded=true] svg{transform:rotate(180deg)}
-  .cv-go:active, .cv-more:active{opacity:.8}
-  .cv-ov{position:fixed; inset:0; z-index:37; background:rgba(0,0,0,.55)}
-  .cv-menu{background:var(--card2); border:1px solid var(--border2); border-radius:14px; padding:6px; margin-bottom:10px;
-    max-height:min(62vh, 520px); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column}
-  .cv-menu .cv-l{font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); padding:8px 10px 4px}
-  .cv-i{display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; padding:11px 10px; border-radius:10px; min-height:44px; width:100%}
-  .cv-i:hover{background:rgba(255,255,255,.05)}
-  .cv-i small{flex:none; font-size:12px; color:var(--muted)}
-  .cv-i.acc{color:var(--accent2); font-weight:600}
-  .cv-sep{height:1px; background:var(--border2); margin:4px 0}
+  .cv-go .cv-gt span{display:block; font-size:13px; opacity:.88; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cv-go svg{flex:none; transition:transform .15s} .cv-go[aria-expanded=true] svg{transform:rotate(180deg)}
+  .cv-go:active{opacity:.85}
+  .cv-ov{position:fixed; inset:0; z-index:37; background:rgba(0,0,0,.6)}
+  .cv-menu{background:var(--bg); border:1px solid var(--border2); border-radius:16px; padding:12px; margin-bottom:10px;
+    max-height:min(66vh, 600px); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:8px}
+  .cv-menu .cv-l{font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); padding:2px 2px 0}
+  .cv-card{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:12px 12px 12px 14px}
+  .cv-card.bezi{border-color:rgba(47,91,255,.55); background:rgba(47,91,255,.08)}
+  .cv-ct{flex:1 1 auto; min-width:0}
+  .cv-ct b{display:block; font-size:15.5px; font-weight:700; line-height:1.3}
+  .cv-ct small{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .cv-ct small em{font-style:normal; color:var(--up); font-weight:600}
+  .cv-card .btn{flex:none; min-height:44px; padding:8px 16px}
+  .cv-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:4px}
+  .cv-grid .btn{min-height:46px; padding:8px 4px; font-size:14px}
+  .cv-grid .btn.primary{grid-column:auto}
   .cv-row{display:flex; gap:6px; padding:4px}
   .cv-row .btn{flex:1; min-height:44px; padding:8px 6px}
   .cv-menu .st-sporty{display:flex; flex-wrap:wrap; gap:6px; padding:4px}
@@ -924,10 +925,7 @@
     <!-- CVIČIT dole u palce: position fixed uvnitř #viewList (bez transformovaných předků), schová se s pohledem -->
     <div class="cv-bar" id="cvBar">
       <div class="cv-menu hidden" id="cvMenu" role="menu" aria-label="Vyber trénink"></div>
-      <div class="cv-split">
-        <button class="cv-go" id="cvGo" onclick="cvStart()"><b id="cvGoT">Cvičit</b><span id="cvGoS"></span></button>
-        <button class="cv-more" id="cvMore" onclick="cvMenuToggle()" aria-label="Jiný trénink a další možnosti" aria-expanded="false" aria-controls="cvMenu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-      </div>
+      <button class="cv-go" id="cvGo" onclick="cvMenuToggle()" aria-expanded="false" aria-controls="cvMenu"><span class="cv-gt"><b id="cvGoT">Cvičit</b><span id="cvGoS"></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
     </div>
     <div class="cv-ov hidden" id="cvOv" onclick="cvZavri()"></div>
     <!-- den z kalendáře -->
@@ -2101,54 +2099,46 @@ function doporucenyPlan(){
   R.sort((a, b) => (a.u.max >= REGEN_PRAH) - (b.u.max >= REGEN_PRAH) || a.p.localeCompare(b.p) || a.u.max - b.u.max || (b.t.updated || 0) - (a.t.updated || 0));
   return R[0];
 }
-let cvAkce = null;
 function renderCvBar(){
   const akt = aktivni && treninky.find(x => x.id === aktivni.tid);
   const T = document.getElementById("cvGoT"), S = document.getElementById("cvGoS");
-  if(akt){
-    cvAkce = () => ukazTrenink(); T.textContent = "Pokračovat"; S.textContent = akt.nazev || "Bez názvu";
-  }else{
-    const d = doporucenyPlan();
-    if(d){
-      const tid = d.t.id;
-      cvAkce = () => zacniTrenink(tid); T.textContent = "Cvičit";
-      S.textContent = `${d.t.nazev || "Bez názvu"} · ${d.u.max >= REGEN_PRAH ? `${SVAL_NAZEV[d.u.k] || d.u.k} ještě regeneruje` : "doporučeno, svaly odpočaté"}`;
-    }else{
-      cvAkce = () => otevriTip(); T.textContent = "Vybrat trénink"; S.textContent = "doporučené podle regenerace";
-    }
-  }
-  document.getElementById("cvGo").setAttribute("aria-label", `${T.textContent}: ${S.textContent}`);
+  T.textContent = "Cvičit";
+  S.textContent = akt ? `probíhá: ${akt.nazev || "Bez názvu"}` : treninky.some(t => t.cviky.length) ? "vyber trénink" : "vyber doporučený trénink";
+  document.getElementById("cvGo").setAttribute("aria-label", `Cvičit, ${S.textContent}`);
   if(cvOtevreno) renderCvMenu();
 }
-function cvStart(){ cvZavri(); if(cvAkce) cvAkce(); }
+function cvStart(){ cvMenuToggle(); }
 function cvMenuToggle(){ if(cvOtevreno) cvZavri(); else { cvOtevreno = true; renderCvMenu(); } }
 function cvZavri(){
   if(!cvOtevreno && document.getElementById("cvMenu").classList.contains("hidden")) return;
   cvOtevreno = false; sportOtevren = false;
   const m = document.getElementById("cvMenu"); m.classList.add("hidden"); m.innerHTML = "";
   document.getElementById("cvOv").classList.add("hidden");
-  document.getElementById("cvMore").setAttribute("aria-expanded", "false");
+  document.getElementById("cvGo").setAttribute("aria-expanded", "false");
   document.body.classList.remove("cv-open");
 }
 function cvKlik(fn){ cvZavri(); fn(); }
 function renderCvMenu(){
   const m = document.getElementById("cvMenu");
-  const plany = [...treninky].filter(t => t.cviky.length).sort((a, b) => (posledniDenPlanu(b.id) || "").localeCompare(posledniDenPlanu(a.id) || "") || (b.updated || 0) - (a.updated || 0));
+  const dop = doporucenyPlan(), dopId = dop && dop.u.max < REGEN_PRAH ? dop.t.id : null;
+  const bezId = aktivni && treninky.some(x => x.id === aktivni.tid) ? aktivni.tid : null;
+  const plany = [...treninky].filter(t => t.cviky.length).sort((a, b) => (b.id === bezId) - (a.id === bezId) ||
+    (posledniDenPlanu(b.id) || "").localeCompare(posledniDenPlanu(a.id) || "") || (b.updated || 0) - (a.updated || 0));
   const moje = plany.map(t => {
-    const p = posledniDenPlanu(t.id), bezi = aktivni && aktivni.tid === t.id;
-    return `<button class="cv-i" role="menuitem" onclick="cvKlik(() => ${bezi ? "ukazTrenink()" : `zacniTrenink('${t.id}')`})"><b>${esc(t.nazev || "Bez názvu")}</b><small>${bezi ? "probíhá" : p ? esc(kdyText(p)) : "zatím necvičeno"}</small></button>`;
+    const p = posledniDenPlanu(t.id), bezi = t.id === bezId;
+    const meta = bezi ? "rozcvičeno" : [p ? `naposledy ${kdyText(p)}` : "zatím necvičeno", t.id === dopId ? "<em>doporučeno</em>" : ""].filter(Boolean).join(" · ");
+    return `<div class="cv-card${bezi ? " bezi" : ""}"><span class="cv-ct"><b>${esc(t.nazev || "Bez názvu")}</b><small>${bezi ? meta : meta.split("<em>").map((x, i) => i ? "<em>" + x : esc(x)).join("")}</small></span>
+      <button class="btn primary" onclick="cvKlik(() => ${bezi ? "ukazTrenink()" : `zacniTrenink('${t.id}')`})">${bezi ? "Pokračovat" : "Cvičit"}</button></div>`;
   }).join("");
-  m.innerHTML = `${moje ? `<div class="cv-l">Moje tréninky</div>${moje}<div class="cv-sep"></div>` : ""}
-    <button class="cv-i" role="menuitem" onclick="cvKlik(otevriTip)"><b>Doporučené a předpřipravené</b><small>podle regenerace</small></button>
-    <div class="cv-sep"></div>
-    <div class="cv-l">Zapsat aktivitu</div>
-    <div class="cv-row st-kar"><button class="btn st-beh" onclick="cvKlik(() => zacniKardio(BEH_ID))">Běh</button><button class="btn st-beh st-sport${sportOtevren ? " on" : ""}" onclick="sportRozbal()" aria-expanded="${sportOtevren}" aria-controls="stSporty">Sport ${sportOtevren ? "▴" : "▾"}</button><button class="btn st-beh" onclick="cvKlik(zacniText)">Text</button></div>
-    ${sportyHtml()}
-    <div class="cv-sep"></div>
-    <div class="cv-row"><button class="btn" onclick="cvKlik(novyTrenink)">＋ Nový trénink</button><button class="btn" onclick="cvKlik(otevriImport)">Importovat</button></div>`;
+  m.innerHTML = `${moje ? `<div class="cv-l">Moje tréninky</div>${moje}` : ""}
+    <div class="cv-grid">
+      <button class="btn" onclick="cvKlik(otevriTip)">Doporučit</button><button class="btn" onclick="cvKlik(novyTrenink)">＋ Nový</button><button class="btn" onclick="cvKlik(otevriImport)">Importovat</button>
+    </div>
+    <div class="cv-grid st-kar"><button class="btn st-beh" onclick="cvKlik(() => zacniKardio(BEH_ID))">Běh</button><button class="btn st-beh st-sport${sportOtevren ? " on" : ""}" onclick="sportRozbal()" aria-expanded="${sportOtevren}" aria-controls="stSporty">Sport ${sportOtevren ? "▴" : "▾"}</button><button class="btn st-beh" onclick="cvKlik(zacniText)">Text</button></div>
+    ${sportyHtml()}`;
   m.classList.remove("hidden");
   document.getElementById("cvOv").classList.remove("hidden");
-  document.getElementById("cvMore").setAttribute("aria-expanded", "true");
+  document.getElementById("cvGo").setAttribute("aria-expanded", "true");
   document.body.classList.add("cv-open");
 }
 
@@ -2190,9 +2180,7 @@ function renderMapa(){
   document.getElementById("mapaSum").textContent = akt.length
     ? `${sklonSvalReg(akt.length)} · vše připraveno za ${textRegenerace(H[akt[0]])}`
     : "Vše zregenerováno ✓";
-  document.getElementById("mapaBig").innerHTML = akt.length
-    ? `<b class="rg">${esc(textRegenerace(H[akt[0]]))}</b><span>do plné regenerace</span>`
-    : `<b class="up">✓</b><span>vše odpočaté, můžeš naplno</span>`;
+  document.getElementById("mapaBig").innerHTML = "";
   box.classList.toggle("klid", !akt.length);
   if(!box.open) return;
   document.getElementById("mapaLeg").innerHTML = '<span><i class="rg-d3"></i>unavené</span><span><i class="rg-d2"></i>regenerují</span><span><i class="rg-d1"></i>skoro OK</span>';
@@ -2885,8 +2873,7 @@ function renderMapaProgres(box){
   const lep = vse.filter(p => pctTrida(p) === "up").length, hor = vse.filter(p => pctTrida(p) === "down").length;
   const prum = vse.length ? vse.reduce((x, y) => x + y, 0) / vse.length : null;
   document.getElementById("mapaBig").innerHTML = prum != null
-    ? `<b class="${pctTrida(prum)}">${esc(pctText(prum))}</b><span>síla ${esc(obdT)}<br><em class="up">${lep} lepší</em> · <em class="down">${hor} horší</em>${rek ? ` · ${esc(sklonRekord(rek))}` : ""}</span>`
-    : `<span>${kal ? "" : "Progres se počítá ze sérií zapsaných v režimu Cvičit."}</span>`;
+    ? `<em class="up">${lep} ${lep === 1 ? "cvik lepší" : lep >= 2 && lep <= 4 ? "cviky lepší" : "cviků lepších"}</em> · <em class="down">${hor} ${hor === 1 ? "horší" : hor >= 2 && hor <= 4 ? "horší" : "horších"}</em>` : "";
   if(!box.open) return;
   const obdEl = document.getElementById("mapaObd");
   obdEl.classList.remove("hidden");
