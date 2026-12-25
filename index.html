@@ -797,6 +797,15 @@
   .list-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:nowrap}
   .lh-streak{font-size:13px; font-weight:700; color:var(--up); white-space:nowrap}
   .sekce{margin:18px 0 10px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); font-family:inherit}
+  .wd{margin:22px 0 0; border:1px solid var(--border); border-radius:16px; padding:0 16px}
+  .wd summary{list-style:none; cursor:pointer; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600}
+  .wd summary::-webkit-details-marker{display:none}
+  .wd summary small{color:var(--muted); font-size:13px; font-weight:500}
+  .wd p{margin:0 0 12px; color:var(--muted); font-size:13px; line-height:1.5}
+  .wd input{width:100%; box-sizing:border-box; min-height:44px; padding:10px 14px; font:inherit; font-size:16px; color:var(--text); background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:12px; margin:0 0 12px}
+  .wd .wd-bt{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px}
+  .wd .btn{min-height:44px}
+  .wd #wdStav{color:var(--text); min-height:20px}
   .lh-foot{margin:18px 0 0; text-align:center; color:var(--muted); font-size:12px}
   #viewList{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   /* kalendář týdne */
@@ -816,6 +825,14 @@
   .kal-d:disabled{background:none; opacity:.45; cursor:default}
   .kal-d i{font-style:normal; font-size:9px; font-weight:800; line-height:1}
   .kal .st-hist{margin-top:10px}
+  /* plánovaný sport */
+  .kal-d.kal-plan{border:2px dashed var(--accent2); color:var(--text)}
+  .kal-d.kal-plan i{font-size:9px; font-weight:700}
+  .pl-box{margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--card2); border:1px solid var(--border); width:100%; text-align:left; color:var(--text); font:inherit; cursor:pointer}
+  .pl-box b{display:block; font-size:15px}
+  .pl-box span{display:block; font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.4}
+  .cv-ct small .cv-pozor{color:var(--text); font-weight:700}
+  .den-tl .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
   /* karta Regenerace a Progres: vždy rozbalená, stejná postava v obou záložkách */
   .mapa > summary{cursor:default; pointer-events:none}
   .mapa > summary .chev{display:none}
@@ -881,6 +898,53 @@
   .den-pr{color:var(--muted); font-size:13px}
   body.den-on{overflow:hidden}
   .toast{z-index:300}
+
+  /* ===== Patch T · protažení a jóga ===== */
+  .pt-karta{display:flex; align-items:center; gap:12px; width:100%; text-align:left; margin:14px 0; padding:14px 16px; min-height:64px;
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius)}
+  .pt-karta span{flex:1 1 auto; min-width:0}
+  .pt-karta b{display:block; font-size:15.5px}
+  .pt-karta small{display:block; font-size:13px; color:var(--muted); margin-top:2px}
+  .pt-karta i{font-style:normal; font-size:22px; color:var(--muted)}
+  .cv-prot{width:100%; min-height:46px; flex:none}
+  .pt-head{display:flex; align-items:center; gap:10px; margin:10px 0 12px}
+  .pt-head h2{margin:0; font-family:Archivo,-apple-system,sans-serif; font-stretch:72%; font-weight:900; font-size:26px; text-transform:uppercase; line-height:1}
+  .pt-head .iconbtn{width:44px; height:44px}
+  .pt-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+  .pt-chips .chip{min-height:44px}
+  .pt-start{display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--card2); border:1px solid var(--border); border-radius:var(--radius)}
+  .pt-start span{flex:1 1 auto; min-width:0}
+  .pt-start b{display:block; font-size:16px}
+  .pt-start small{display:block; font-size:13px; color:var(--muted); margin-top:2px}
+  .pt-start .btn{min-height:44px; flex:none}
+  .pt-rada{color:var(--muted); font-size:13px; line-height:1.45; margin:10px 2px 14px}
+  .pt-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+  @media(min-width:720px){ .pt-list{grid-template-columns:repeat(4, minmax(0,1fr))} }
+  .pt-k{display:flex; flex-direction:column; padding:0; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+  .pt-k b{display:block; font-size:14.5px; line-height:1.25; padding:10px 12px 0}
+  .pt-k small{display:block; font-size:12.5px; color:var(--muted); padding:3px 12px 12px; line-height:1.35}
+  .pt-o{position:relative; display:block; width:100%; aspect-ratio:1; background:var(--card2); overflow:hidden}
+  .pt-o img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .pt-o img + img{opacity:0}
+  .pt-o.p2 img{opacity:0} .pt-o.p2 img + img{opacity:1}
+  .pt-o.pt-nic{display:flex; align-items:center; justify-content:center; font-family:Archivo,sans-serif; font-weight:800; font-size:30px; color:var(--muted)}
+  .lb-imgs .pt-o{border-radius:14px; max-width:min(400px, 46vh); margin:0 auto; padding:0}
+  .lb-imgs .pt-o img{min-width:0; max-width:none; border:0; border-radius:0}
+  .pt-telo{flex:1 1 100%; display:flex; justify-content:center; gap:10px}
+  .pt-telo svg{height:110px; width:auto; flex:none}
+  .pt-telo path{fill:rgba(255,255,255,.13)} .pt-telo path.in{fill:rgba(255,255,255,.05)}
+  .pt-telo path.p{fill:#86A5FF} .pt-telo path.v{fill:#3556C8}
+  .pt-foto{font-size:12px; color:var(--muted); flex:1 1 100%; line-height:1.4}
+  .pt-foto a{color:var(--accent2)}
+  .pt-hra{max-width:520px; margin:0 auto; text-align:center}
+  .pt-hra .pt-o{border-radius:16px; max-width:min(100%, 44vh); margin:0 auto}
+  .pt-hra h3{margin:14px 0 2px; font-size:21px}
+  .pt-hra .pt-st{font-size:14px; color:var(--muted); min-height:20px}
+  .pt-hra .pt-cas{font-family:Archivo,sans-serif; font-weight:900; font-size:58px; line-height:1.1; font-variant-numeric:tabular-nums; margin:4px 0}
+  .pt-hra .pt-cas.pr{color:var(--muted)}
+  .pt-hra ol{margin:8px auto 16px; padding-left:20px; text-align:left; font-size:14.5px; line-height:1.45; display:grid; gap:5px}
+  .pt-ovl{display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px}
+  .pt-ovl .btn{min-height:52px; padding:8px 6px}
   body:has(#viewList:not(.hidden)) .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
 </head>
@@ -919,9 +983,18 @@
         <div class="mp-list" id="mapaList"></div>
       </div>
     </details>
+    <button class="pt-karta" id="ptKarta" onclick="ukazProtazeni()"><span><b>Protažení a jóga</b><small id="ptKartaS"></small></span><i aria-hidden="true">›</i></button>
     <h2 class="sekce" id="wgridHead">Moje tréninky</h2>
     <div id="wgrid"></div>
-    <p class="lh-foot">Vše se ukládá automaticky do tohoto prohlížeče.</p>
+    <details class="wd" id="wdBox">
+      <summary>Widget pro Claude <small id="wdSum">vypnuto</small></summary>
+      <p>Po zapnutí Repka posílá souhrn do tvé Google tabulky: série na partii za posledních sedm dní s časem tréninku, dny a týdny v řadě, změnu síly v procentech. Názvy cviků, váhy, opakování ani poznámky neposílá.</p>
+      <label class="fld" for="wdUrl">Adresa skriptu</label>
+      <input type="url" id="wdUrl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="wd-bt"><button class="btn primary" id="wdOn" onclick="widgetZapnout()">Uložit a vyzkoušet</button><button class="btn hidden" id="wdOff" onclick="widgetVypnout()">Vypnout</button></div>
+      <p id="wdStav" role="status"></p>
+    </details>
+    <p class="lh-foot" id="lhFoot">Vše se ukládá automaticky do tohoto prohlížeče.</p>
     <!-- CVIČIT dole u palce: position fixed uvnitř #viewList (bez transformovaných předků), schová se s pohledem -->
     <div class="cv-bar" id="cvBar">
       <div class="cv-menu hidden" id="cvMenu" role="menu" aria-label="Vyber trénink"></div>
@@ -991,6 +1064,12 @@
       </div>
     </div>
     <button class="btn primary fab" onclick="otevriPicker()">＋ Přidat cvik</button>
+  </section>
+
+  <!-- ============ VIEW: PROTAŽENÍ ============ -->
+  <section id="viewProtazeni" class="hidden">
+    <div class="pt-head"><button class="iconbtn" onclick="protZpet()" aria-label="Zpět">←</button><h2 id="ptNadpis">Protažení a jóga</h2></div>
+    <div id="ptObsah"></div>
   </section>
 
   <!-- ============ VIEW: TRÉNINK ============ -->
@@ -1610,6 +1689,48 @@ function fmtCas(ms){
 }
 function sklonTyden(n){ return n === 1 ? "týden" : (n >= 2 && n <= 4 ? "týdny" : "týdnů"); }
 
+/* ---------- plánovaný sport: co hraju v příštích dnech ---------- */
+/* plán = [{d:"YYYY-MM-DD", c:cvikId, r:náročnost 1–10}], nejvýš jeden sport na den */
+const PLAN_SPORTY = [401, 402, 403, 404, 400];   /* bez „Jiná aktivita“: nemá hlavní svaly */
+const PLAN_DNI = 7, PLAN_OKNO_H = 72, PLAN_HODINA = 18;
+const PLAN_NAROC = [[4, "Lehký"], [6, "Střední"], [8, "Těžký"]];
+const SPORT_PRED = {400:"během", 401:"fotbalem", 402:"tenisem", 403:"boulderingem", 404:"kruhovým tréninkem"};
+const SVAL_NOHY = ["pstehna", "zstehna", "hyzde", "pritah", "lytka", "holen", "kycel"];
+function planOcisti(x){
+  if(!Array.isArray(x)) return [];
+  const dny = new Set();
+  return x.filter(p => p && typeof p === "object" && platneISO(p.d) && PLAN_SPORTY.includes(p.c) && Number.isInteger(p.r) && p.r >= 1 && p.r <= 10
+    && !dny.has(p.d) && dny.add(p.d)).map(p => ({d:p.d, c:p.c, r:p.r}));
+}
+function planPosun(iso, n){ const d = zIso(iso); d.setDate(d.getDate() + n); return isoZ(d); }
+/* začátek sportu: 18:00, dnešní po 18:00 = teď */
+function planCas(p, now){ const d = zIso(p.d); d.setHours(PLAN_HODINA, 0, 0, 0); return Math.max(d.getTime(), now); }
+/* nejbližší sport do 72 h, který ještě není v historii */
+function planNejblizsi(plan, hist, now){
+  const dnes = isoZ(new Date(now));
+  return plan.filter(p => p.d >= dnes && planCas(p, now) - now <= PLAN_OKNO_H * 3600000
+    && !hist.some(z => z.d === p.d && (z.c || []).some(x => Array.isArray(x) && x[0] === p.c)))
+    .sort((a, b) => a.d.localeCompare(b.d))[0] || null;
+}
+/* hlavní svaly sportu, které by po tréninku teď zůstaly v čase sportu unavené právě kvůli tomu tréninku */
+function planKonflikt(cviky, p, hist, now){
+  if(!p) return [];
+  const t = planCas(p, now), rel = zaznamyUnavy(hist, now);
+  const bez = unavaZ(rel, t), s = unavaZ([...rel, {t:now, sv:svalyPlanu(cviky)}], t);
+  return svalyCviku(p.c).p.filter(k => (s[k] || 0) >= REGEN_PRAH && (s[k] || 0) - (bez[k] || 0) > 0.02);
+}
+function planSvalyText(svaly){
+  const out = [];
+  for(const k of svaly){ const n = SVAL_NOHY.includes(k) ? "nohy" : (SVAL_NAZEV[k] || k).toLowerCase(); if(!out.includes(n)) out.push(n); }
+  return out.length > 1 ? out.slice(0, -1).join(", ") + " a " + out[out.length - 1] : out[0] || "";
+}
+function planKdy(iso, dnes){
+  if(iso === dnes) return "Dnes";
+  if(iso === planPosun(dnes, 1)) return "Zítra";
+  return ["V neděli", "V pondělí", "V úterý", "Ve středu", "Ve čtvrtek", "V pátek", "V sobotu"][zIso(iso).getDay()];
+}
+function planNaroc(r){ return r <= 4 ? "lehký" : r <= 6 ? "střední" : "těžký"; }
+
 /* ================= STAV + ULOŽIŠTĚ ================= */
 const KEY = "posilovna.treninky.v1";
 const KEY_MEM = "posilovna.pamet.v1";
@@ -1623,6 +1744,8 @@ historie = historie.filter(z => z && typeof z === "object" && typeof z.id === "s
   && platneISO(z.d) && Array.isArray(z.c) && typeof z.n === "string");
 for(const z of historie)   /* z.s = {cvikId: [[opakování, kg|null], …]} – série; jiný tvar zahodit */
   if(z.s !== undefined && (!z.s || typeof z.s !== "object" || Array.isArray(z.s))) delete z.s;
+const KEY_PLAN = "posilovna.plan.v1";      // [{d, c:cvikId, r}] plánovaný sport
+let planSport = planOcisti(nacti(KEY_PLAN, []));
 let uiStav = nacti(KEY_UI, {});
 if(!uiStav || typeof uiStav !== "object" || Array.isArray(uiStav)) uiStav = {};
 let progresId = typeof uiStav.progres === "string" ? uiStav.progres : null;
@@ -1664,7 +1787,11 @@ function uloz(){
   safeSet(KEY, JSON.stringify(treninky));
 }
 function ulozPamet(){ safeSet(KEY_MEM, JSON.stringify(pamet)); }
-function ulozHistorii(){ return safeSet(KEY_HIST, JSON.stringify(historie)); }
+function ulozHistorii(){
+  const ok = safeSet(KEY_HIST, JSON.stringify(historie));
+  if(ok) widgetNaplanovat();
+  return ok;
+}
 function ulozAktivni(){
   if(aktivni) return safeSet(KEY_AKT, JSON.stringify(aktivni));
   try{ localStorage.removeItem(KEY_AKT); }catch(e){}
@@ -1725,6 +1852,7 @@ function renderSeznam(){
   renderStreak();
   renderMapa();
   renderCvBar();
+  renderProtKarta();
   renderDen();
   const grid = document.getElementById("wgrid");
   document.getElementById("wgridHead").classList.toggle("hidden", !treninky.length);
@@ -1988,13 +2116,14 @@ function smazZaznam(id){
 }
 const KAL_DNY = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
 let kalTyden = 0;   /* 0 = tento týden, -1 = minulý … */
-function kalPosun(n){ kalTyden = Math.min(0, Math.max(-520, kalTyden + n)); renderStreak(); }
+function kalPosun(n){ kalTyden = Math.min(1, Math.max(-520, kalTyden + n)); renderStreak(); }
 function kalNazev(po){
   const k = new Date(po); k.setDate(k.getDate() + 6);
   const o = {day:"numeric", month:"long"}, m1 = po.getMonth(), m2 = k.getMonth();
   const rok = k.getFullYear() !== zIso(dnesISO()).getFullYear() ? " " + k.getFullYear() : "";
   if(kalTyden === 0) return "Tento týden";
   if(kalTyden === -1) return "Minulý týden";
+  if(kalTyden === 1) return "Příští týden";
   return (m1 === m2 ? `${po.getDate()}. až ${k.toLocaleDateString("cs-CZ", o)}` : `${po.toLocaleDateString("cs-CZ", o)} až ${k.toLocaleDateString("cs-CZ", o)}`) + rok;
 }
 function renderStreak(){
@@ -2008,12 +2137,12 @@ function renderStreak(){
   for(const z of historie) pocty[z.d] = (pocty[z.d] || 0) + 1;
   const dny = KAL_DNY.map((w, i) => {
     const d = new Date(po); d.setDate(d.getDate() + i);
-    const iso = isoZ(d), n = pocty[iso] || 0, bud = iso > dnes;
-    const popis = datumSlovy(iso, "long") + (n ? `, odcvičeno ${n}×` : "") + (iso === dnes ? ", dnes" : "");
-    return `<button class="kal-d${n ? " kal-on" : ""}${iso === dnes ? " kal-dnes" : ""}" ${bud ? "disabled" : `onclick="otevriDen('${iso}')"`} aria-label="${esc(popis)}"><span>${w}</span><b>${d.getDate()}</b>${n > 1 ? `<i>${n}×</i>` : ""}</button>`;
+    const iso = isoZ(d), n = pocty[iso] || 0, bud = iso > planPosun(dnes, PLAN_DNI), pl = iso >= dnes && !n ? planSport.find(p => p.d === iso) : null;
+    const popis = datumSlovy(iso, "long") + (n ? `, odcvičeno ${n}×` : "") + (iso === dnes ? ", dnes" : "") + (pl ? `, v plánu ${SPORT_NAZEV(pl.c)}` : "");
+    return `<button class="kal-d${n ? " kal-on" : ""}${iso === dnes ? " kal-dnes" : ""}${pl ? " kal-plan" : ""}" ${bud ? "disabled" : `onclick="otevriDen('${iso}')"`} aria-label="${esc(popis)}"><span>${w}</span><b>${d.getDate()}</b>${n > 1 ? `<i>${n}×</i>` : pl ? `<i>${PLAN_ZKR[pl.c]}</i>` : ""}</button>`;
   }).join("");
   const vTydnu = historie.filter(z => tydenKlic(z.d) === isoZ(po)).length;
-  const sub = historie.length ? `${vTydnu}× odcvičeno · rekord ${s.rekord} ${sklonTyden(s.rekord)} v řadě`
+  const sub = kalTyden === 1 ? "Klepni na den a naplánuj sport." : historie.length ? `${vTydnu}× odcvičeno · rekord ${s.rekord} ${sklonTyden(s.rekord)} v řadě`
                               : "Klepni na den a zapiš, co jsi odcvičil.";
   const warn = s.ohrozen && s.zbyva <= STREAK_VAROVANI_DNI ? `<div class="st-warn" role="status">Streak v ohrožení. Tento týden zatím 0×. ${
     s.zbyva === 1 ? "Dnes poslední den." : s.zbyva <= 4 ? `Zbývají ${s.zbyva} dny.` : `Zbývá ${s.zbyva} dní.`}</div>` : "";
@@ -2031,15 +2160,16 @@ function renderStreak(){
   box.innerHTML = `<div class="kal-head">
       <button class="iconbtn kal-nav" onclick="kalPosun(-1)" aria-label="Předchozí týden">‹</button>
       <div class="kal-t"><b>${esc(kalNazev(po))}</b><span>${esc(sub)}</span></div>
-      <button class="iconbtn kal-nav" onclick="kalPosun(1)" aria-label="Další týden" ${kalTyden >= 0 ? "disabled" : ""}>›</button>
+      <button class="iconbtn kal-nav" onclick="kalPosun(1)" aria-label="Další týden" ${kalTyden >= 1 ? "disabled" : ""}>›</button>
     </div>
     <div class="kal-wk" role="group" aria-label="Dny v týdnu">${dny}</div>
+    ${planBoxHtml()}
     ${warn}${hist}`;
 }
 /* ---------- den z kalendáře: oprava historie a zpětný zápis ---------- */
 let denOtevren = null;
 function otevriDen(iso){
-  if(!platneISO(iso) || iso > dnesISO()) return;
+  if(!platneISO(iso) || iso > planPosun(dnesISO(), PLAN_DNI)) return;
   cvZavri();
   denOtevren = iso;
   renderDen();
@@ -2054,6 +2184,14 @@ function renderDen(){
   const sh = document.getElementById("denSheet");
   if(!denOtevren || document.getElementById("viewList").classList.contains("hidden")){ if(denOtevren) zavriDen(); return; }
   const iso = denOtevren;
+  if(iso > dnesISO()){
+    sh.innerHTML = `<div class="den-grab" aria-hidden="true"></div>
+      <div class="den-h"><b id="denTit">${esc(datumSlovy(iso, "long"))}</b><button class="iconbtn" onclick="zavriDen()" aria-label="Zavřít">✕</button></div>${planDenHtml(iso)}`;
+    sh.classList.remove("hidden");
+    document.getElementById("denOv").classList.remove("hidden");
+    document.body.classList.add("den-on");
+    return;
+  }
   const Z = historie.filter(z => z.d === iso).sort((a, b) => (a.ts || 0) - (b.ts || 0));
   const zaz = Z.map(z => {
     const t1 = casZaznamu(z), cas = Number.isFinite(t1) ? new Date(t1).toLocaleTimeString("cs-CZ", {hour:"2-digit", minute:"2-digit"}) : "";
@@ -2068,10 +2206,42 @@ function renderDen(){
     <div class="den-l">Zapsat do tohoto dne</div>
     <div class="den-tl">${plany.map(t => `<button class="btn" onclick="zapisNaDen('${esc(iso)}', 'plan', '${t.id}')">${esc(t.nazev || "Bez názvu")}</button>`).join("")}
       <button class="btn" onclick="zapisNaDen('${esc(iso)}', 'kardio', ${BEH_ID})">Běh</button>${poradiSportu().map(id =>
-      `<button class="btn" onclick="zapisNaDen('${esc(iso)}', 'kardio', ${id})">${SPORT_KRATKE[id]}</button>`).join("")}</div>`;
+      `<button class="btn" onclick="zapisNaDen('${esc(iso)}', 'kardio', ${id})">${SPORT_KRATKE[id]}</button>`).join("")}</div>${iso === dnesISO() ? planDenHtml(iso) : ""}`;
   sh.classList.remove("hidden");
   document.getElementById("denOv").classList.remove("hidden");
   document.body.classList.add("den-on");
+}
+/* ---------- plánovaný sport (UI) ---------- */
+const PLAN_ZKR = {400:"běh", 401:"fotbal", 402:"tenis", 403:"boulder", 404:"kruháč"};
+function SPORT_NAZEV(id){ return id === BEH_ID ? "Běh" : id === 404 ? "Kruhový trénink" : SPORT_KRATKE[id]; }
+function planDenHtml(iso){
+  const p = planSport.find(x => x.d === iso);
+  return `<div class="den-l">Naplánovat sport</div>
+    <div class="den-tl" role="group" aria-label="Sport">${PLAN_SPORTY.map(id =>
+      `<button class="btn${p && p.c === id ? " on" : ""}" aria-pressed="${!!p && p.c === id}" onclick="planNastav('${esc(iso)}', ${id})">${SPORT_NAZEV(id)}</button>`).join("")}</div>
+    ${p ? `<div class="den-l">Jak náročný</div><div class="den-tl" role="group" aria-label="Náročnost">${PLAN_NAROC.map(([r, n]) =>
+      `<button class="btn${p.r === r ? " on" : ""}" aria-pressed="${p.r === r}" onclick="planNastav('${esc(iso)}', ${p.c}, ${r})">${n}</button>`).join("")}</div>
+      <div class="den-akce"><button class="btn danger-o" onclick="planSmaz('${esc(iso)}')">Zrušit plán</button><button class="btn primary" onclick="zavriDen()">Hotovo</button></div>`
+      : `<div class="den-pr">Repka pak doporučí trénink, po kterém budeš na sport odpočatý.</div>`}`;
+}
+function planUloz(novy){
+  const puvodni = planSport, od = dnesISO();
+  planSport = planOcisti(novy).filter(p => p.d >= od).sort((a, b) => a.d.localeCompare(b.d));
+  if(!safeSet(KEY_PLAN, JSON.stringify(planSport))) planSport = puvodni;
+  renderSeznam();
+}
+function planNastav(iso, c, r){
+  const byl = planSport.find(p => p.d === iso);
+  planUloz([...planSport.filter(p => p.d !== iso), {d:iso, c, r:r || (byl ? byl.r : 6)}]);
+}
+function planSmaz(iso){ planUloz(planSport.filter(p => p.d !== iso)); }
+function planAkt(){ return planNejblizsi(planSport, historie, ted()); }
+function planBoxHtml(){
+  const p = planAkt(); if(!p) return "";
+  const dop = doporucenyPlan(), ok = dop && dop.u.max < REGEN_PRAH && !dop.kon.length;
+  const setri = planSvalyText(svalyCviku(p.c).p);
+  return `<button class="pl-box" onclick="otevriDen('${esc(p.d)}')"><b>${planKdy(p.d, dnesISO())} ${esc(SPORT_NAZEV(p.c).toLowerCase())}, ${planNaroc(p.r)}</b>
+    <span>${ok ? `Dnes sedí ${esc(dop.t.nazev || "Bez názvu")}.` : "Z tvých tréninků dnes nesedí žádný."} Šetři ${esc(setri)}.</span></button>`;
 }
 function denProgres(id){ zavriDen(); ukazProgres(id); }
 function zapisNaDen(iso, typ, x){
@@ -2095,8 +2265,10 @@ function posledniDenPlanu(tid){ return historie.reduce((a, z) => z.tid === tid &
 function doporucenyPlan(){
   const L = treninky.filter(t => t.cviky.length); if(!L.length) return null;
   const F = historie.length ? unavaSvalu(historie, ted()) : {};
-  const R = L.map(t => ({t, u:unavaPlanu(t.cviky, F), p:posledniDenPlanu(t.id)}));
-  R.sort((a, b) => (a.u.max >= REGEN_PRAH) - (b.u.max >= REGEN_PRAH) || a.p.localeCompare(b.p) || a.u.max - b.u.max || (b.t.updated || 0) - (a.t.updated || 0));
+  const sport = planAkt(), now = ted();
+  const R = L.map(t => ({t, u:unavaPlanu(t.cviky, F), p:posledniDenPlanu(t.id), kon:planKonflikt(t.cviky, sport, historie, now)}));
+  const spatne = x => x.u.max >= REGEN_PRAH || x.kon.length > 0;
+  R.sort((a, b) => spatne(a) - spatne(b) || a.p.localeCompare(b.p) || a.u.max - b.u.max || (b.t.updated || 0) - (a.t.updated || 0));
   return R[0];
 }
 function renderCvBar(){
@@ -2120,14 +2292,15 @@ function cvZavri(){
 function cvKlik(fn){ cvZavri(); fn(); }
 function renderCvMenu(){
   const m = document.getElementById("cvMenu");
-  const dop = doporucenyPlan(), dopId = dop && dop.u.max < REGEN_PRAH ? dop.t.id : null;
+  const dop = doporucenyPlan(), dopId = dop && dop.u.max < REGEN_PRAH && !dop.kon.length ? dop.t.id : null, sport = planAkt();
   const bezId = aktivni && treninky.some(x => x.id === aktivni.tid) ? aktivni.tid : null;
   const plany = [...treninky].filter(t => t.cviky.length).sort((a, b) => (b.id === bezId) - (a.id === bezId) ||
     (posledniDenPlanu(b.id) || "").localeCompare(posledniDenPlanu(a.id) || "") || (b.updated || 0) - (a.updated || 0));
   const moje = plany.map(t => {
     const p = posledniDenPlanu(t.id), bezi = t.id === bezId;
+    const kon = bezi ? [] : planKonflikt(t.cviky, sport, historie, ted());
     const meta = bezi ? "rozcvičeno" : [p ? `naposledy ${kdyText(p)}` : "zatím necvičeno", t.id === dopId ? "<em>doporučeno</em>" : ""].filter(Boolean).join(" · ");
-    return `<div class="cv-card${bezi ? " bezi" : ""}"><span class="cv-ct"><b>${esc(t.nazev || "Bez názvu")}</b><small>${bezi ? meta : meta.split("<em>").map((x, i) => i ? "<em>" + x : esc(x)).join("")}</small></span>
+    return `<div class="cv-card${bezi ? " bezi" : ""}"><span class="cv-ct"><b>${esc(t.nazev || "Bez názvu")}</b><small>${bezi ? meta : meta.split("<em>").map((x, i) => i ? "<em>" + x : esc(x)).join("")}</small>${kon.length ? `<small><span class="cv-pozor">Unaví ${esc(planSvalyText(kon))} před ${SPORT_PRED[sport.c]}</span></small>` : ""}</span>
       <button class="btn primary" onclick="cvKlik(() => ${bezi ? "ukazTrenink()" : `zacniTrenink('${t.id}')`})">${bezi ? "Pokračovat" : "Cvičit"}</button></div>`;
   }).join("");
   m.innerHTML = `${moje ? `<div class="cv-l">Moje tréninky</div>${moje}` : ""}
@@ -2135,6 +2308,7 @@ function renderCvMenu(){
       <button class="btn" onclick="cvKlik(otevriTip)">Doporučit</button><button class="btn" onclick="cvKlik(novyTrenink)">＋ Nový</button><button class="btn" onclick="cvKlik(otevriImport)">Importovat</button>
     </div>
     <div class="cv-grid st-kar"><button class="btn st-beh" onclick="cvKlik(() => zacniKardio(BEH_ID))">Běh</button><button class="btn st-beh st-sport${sportOtevren ? " on" : ""}" onclick="sportRozbal()" aria-expanded="${sportOtevren}" aria-controls="stSporty">Sport ${sportOtevren ? "▴" : "▾"}</button><button class="btn st-beh" onclick="cvKlik(zacniText)">Text</button></div>
+    <button class="btn cv-prot" onclick="cvKlik(ukazProtazeni)">Protažení a jóga</button>
     ${sportyHtml()}`;
   m.classList.remove("hidden");
   document.getElementById("cvOv").classList.remove("hidden");
@@ -2327,6 +2501,7 @@ function renderZpBar(){
   document.getElementById("trCas").textContent = `${datumSlovy(zapis.d, "long")} · ${zapis.cas}`;
 }
 function opustTrenink(){
+  protZavri();
   document.getElementById("viewTrening").classList.add("hidden");
   clearInterval(casTimer); casTimer = null;
   wakeLockOff();
@@ -2343,13 +2518,210 @@ async function wakeLockOn(){
   wakeReq = true;
   try{
     const z = await navigator.wakeLock.request("screen");
-    if(!vTreninku() || rezim !== "trenink"){ try{ z.release(); }catch(e){} return; }
+    if((!vTreninku() && !protHra) || rezim !== "trenink"){ try{ z.release(); }catch(e){} return; }
     wakeLock = z;
     z.addEventListener?.("release", () => { if(wakeLock === z) wakeLock = null; });
   }catch(e){}
   finally{ wakeReq = false; }
 }
 function wakeLockOff(){ try{ wakeLock?.release(); }catch(e){} wakeLock = null; }
+
+/* ================= PROTAŽENÍ A JÓGA ================= */
+/* Polohy: dev/polohy.py. Obrázky v jednom souboru protazeni.bin (webp za sebou), PROT_OBR = pořadí v souboru.
+   Protažení se nepočítá do historie, regenerace ani streaku. */
+const PROT = [{"id":1,"n":"Dítě","j":"Balásana","o":["zada","ramena"],"s":"szada,hzada|hyzde","t":45,"str":0,"postup":["Klekni si, palce nohou u sebe, kolena na šířku boků.","Sedni si na paty a předkloň trup mezi kolena.","Natáhni paže dopředu, čelo polož na podložku.","Dýchej do zad."],"chyba":"Zadek visí nad patami. Podlož ho dekou."},{"id":2,"n":"Kočka a kráva","j":"Mardžarjásana","o":["zada"],"s":"szada,hzada|bricho","t":45,"str":0,"postup":["Opři se o dlaně a kolena. Ruce pod rameny, kolena pod boky.","S nádechem prohni záda a zvedni hrudník.","S výdechem vyhrb záda ke stropu, bradu k hrudníku.","Střídej pomalu podle dechu."],"chyba":"Pohyb jen v krku. Hýbej celou páteří."},{"id":3,"n":"Kobra","j":"Bhudžangásana","o":["bricho","hrudnik"],"s":"bricho|prsa,szada","t":30,"str":0,"postup":["Lehni si na břicho, dlaně pod ramena.","Stáhni lopatky dolů a zvedni hrudník.","Lokty nech mírně pokrčené, boky na zemi.","Dívej se před sebe."],"chyba":"Ramena u uší a tlak do beder. Zvedni se méně."},{"id":4,"n":"Pes hlavou vzhůru","j":"Úrdhva mukha švánásana","o":["hrudnik","bricho"],"s":"prsa,bricho|kycel","t":25,"str":0,"postup":["Lehni si na břicho, dlaně vedle spodních žeber.","Propni paže a zvedni hrudník.","Zvedni i boky a stehna, opři se o nárty.","Otevři hrudník, ramena dolů."],"chyba":"Propadlá ramena. Odtlač se od země."},{"id":5,"n":"Pes hlavou dolů","j":"Adho mukha švánásana","o":["zadnistehna","lytka","ramena"],"s":"zstehna,lytka|ramena,hzada","t":40,"str":0,"postup":["Začni na dlaních a kolenou, prsty nohou zapři.","Zvedni boky nahoru a dozadu.","Páteř drž dlouhou, kolena klidně pokrč.","Paty tlač směrem k zemi."],"chyba":"Kulatá záda kvůli propnutým nohám. Pokrč kolena."},{"id":6,"n":"Motýlek","j":"Baddha kónásana","o":["kycle"],"s":"pritah|kycel","t":45,"str":0,"postup":["Sedni si, chodidla k sobě, kolena do stran.","Chyť se za kotníky a narovnej záda.","Nech kolena klesat vlastní vahou.","Pro větší tah se předkloň z kyčlí."],"chyba":"Tlačení kolen rukama. Nech je klesat samy."},{"id":7,"n":"Rotace v sedě","j":"Ardha matsjéndrásana","o":["zada","kycle"],"s":"hzada,szada|hyzde,bricho","t":30,"str":1,"postup":["Sedni si, nohy natažené. Pravé chodidlo polož vně levého kolena.","Levý loket opři o vnější stranu pravého kolena.","Pravou ruku polož za sebe.","S výdechem se otoč doprava. Pak vyměň strany."],"chyba":"Zhroucená záda. Nejdřív se vytáhni nahoru, pak se otáčej."},{"id":8,"n":"Rotace vleže","j":"Supta matsjéndrásana","o":["zada","kycle"],"s":"szada,hyzde|prsa","t":40,"str":1,"postup":["Lehni si na záda, paže rozpaž.","Přitáhni pravé koleno k hrudníku.","Přetoč ho přes tělo doleva k zemi.","Pravé rameno drž na zemi. Pak vyměň strany."],"chyba":"Zvednuté rameno. Raději nech koleno výš."},{"id":9,"n":"Koleno k hrudníku","j":"Apánásana","o":["zada","kycle"],"s":"hyzde,szada|zstehna","t":30,"str":1,"postup":["Lehni si na záda.","Chyť pravou nohu pod kolenem a přitáhni ji k hrudníku.","Levou nohu nech nataženou na zemi.","Ramena uvolni. Pak vyměň strany."],"chyba":"Hlava a ramena zvednutá v napětí. Polož je."},{"id":10,"n":"Most","j":"Sétu bandhásana","o":["bricho","kycle"],"s":"kycel,bricho|hyzde,prsa","t":30,"str":0,"postup":["Lehni si na záda, chodidla na šířku boků blízko zadku.","Zatlač do chodidel a zvedni boky.","Kolena drž nad kotníky.","Zatni hýždě, dýchej."],"chyba":"Kolena padají od sebe. Drž je rovnoběžně."},{"id":11,"n":"Čtyřka vleže","j":"Supta kapótásana","o":["kycle"],"s":"hyzde|pritah","t":40,"str":1,"postup":["Lehni si na záda, kolena pokrčená.","Pravý kotník polož na levé stehno nad koleno.","Chyť levé stehno zezadu a přitáhni ho k sobě.","Pravé koleno tlač od sebe. Pak vyměň strany."],"chyba":"Kotník leží na koleni. Posuň ho na stehno."},{"id":12,"n":"Předklon v sedě","j":"Paščimóttánásana","o":["zadnistehna","zada"],"s":"zstehna|szada,lytka","t":45,"str":0,"postup":["Sedni si, nohy natažené před sebe.","Vytáhni páteř nahoru.","Předkloň se z kyčlí a sáhni k chodidlům.","Kolena klidně mírně pokrč."],"chyba":"Tah hlavou ke kolenům. Veď pohyb hrudníkem."},{"id":13,"n":"Nohy na zeď","j":"Viparíta karaní","o":["zadnistehna"],"s":"zstehna|lytka","t":90,"str":0,"postup":["Sedni si bokem těsně ke zdi.","Lehni si na záda a zvedni nohy na zeď.","Zadek nech blízko zdi, paže podél těla.","Zavři oči a dýchej pomalu."],"chyba":"Zadek daleko od zdi, bedra se prohýbají. Přisuň se."},{"id":14,"n":"Holub","j":"Éka páda rádžakapótásana","o":["kycle"],"s":"hyzde|kycel","t":45,"str":1,"postup":["Začni na dlaních a kolenou.","Pravé koleno polož za pravou ruku, holeň šikmo.","Levou nohu natáhni dozadu.","Boky drž rovně, předkloň se na předloktí. Pak vyměň strany."],"chyba":"Bolest v koleni. Přitáhni patu blíž, nebo zvol čtyřku vleže."},{"id":15,"n":"Nízký výpad","j":"Andžanéjásana","o":["kycle","prednistehna"],"s":"kycel|pstehna","t":35,"str":1,"postup":["Klekni na levé koleno, pravé chodidlo vpředu.","Podsaď pánev a zatni levou hýždi.","Posuň boky dopředu, trup vzpřímený.","Pak vyměň strany."],"chyba":"Prohnutá bedra. Podsaď pánev, posun bude menší."},{"id":16,"n":"Předklon ve stoje","j":"Uttánásana","o":["zadnistehna","zada"],"s":"zstehna|szada,lytka","t":35,"str":0,"postup":["Postav se, chodidla na šířku boků.","Předkloň se z kyčlí a nech trup viset.","Kolena mírně pokrč.","Hlavu a krk uvolni. Vracej se pomalu."],"chyba":"Propnutá kolena a kulatá bedra. Pokrč kolena."},{"id":17,"n":"Trojúhelník","j":"Trikónásana","o":["zadnistehna","kycle"],"s":"zstehna,pritah|bricho","t":30,"str":1,"postup":["Rozkroč se do šířky, pravé chodidlo vytoč ven.","Rozpaž a posuň trup nad pravou nohu.","Pravou ruku polož na holeň, levou natáhni vzhůru.","Trup nech ve stejné rovině jako nohy. Pak vyměň strany."],"chyba":"Trup padá dopředu. Ruku opři výš."},{"id":18,"n":"Kravská hlava, paže","j":"Gómukhásana","o":["ramena","paze"],"s":"triceps,ramena|hzada","t":30,"str":1,"postup":["Sedni si nebo stůj vzpřímeně.","Pravou paži zvedni, pokrč a sáhni za hlavu dolů.","Levou rukou sáhni za záda zdola nahoru.","Spoj prsty, nebo použij ručník. Pak vyměň strany."],"chyba":"Předsunutá hlava a vystrčená žebra. Srovnej se."},{"id":19,"n":"Orlí paže","j":"Garudásana","o":["ramena","zada"],"s":"hzada,ramena|trapez","t":30,"str":1,"postup":["Předpaž, pravou paži podlož pod levou v loktech.","Pokrč lokty a propleť předloktí, dlaně k sobě.","Zvedni lokty do výšky ramen.","Tlač ruce od obličeje. Pak vyměň strany."],"chyba":"Zvednutá ramena. Stáhni je dolů."},{"id":20,"n":"Náklon hlavy","j":"","o":["krk"],"s":"trapez","t":25,"str":1,"postup":["Sedni si nebo stůj rovně, ramena dolů.","Nakloň hlavu pravým uchem k pravému rameni.","Pravou ruku polož na hlavu, netahej.","Levé rameno drž dole. Pak vyměň strany."],"chyba":"Tahání hlavy rukou. Stačí její váha."},{"id":21,"n":"Přední stehno ve stoje","j":"","o":["prednistehna"],"s":"pstehna|kycel","t":30,"str":1,"postup":["Stoupni si na levou nohu, klidně se opři o zeď.","Chyť pravý kotník za sebou.","Přitáhni patu k zadku, kolena drž u sebe.","Podsaď pánev. Pak vyměň strany."],"chyba":"Koleno utíká do strany. Drž kolena u sebe."},{"id":22,"n":"Lýtko o zeď","j":"","o":["lytka"],"s":"lytka","t":30,"str":1,"postup":["Opři dlaně o zeď ve výšce ramen.","Pravou nohu posuň dozadu, koleno propnuté.","Pravou patu drž na zemi, špička míří vpřed.","Pokrč levé koleno a nakloň se. Pak vyměň strany."],"chyba":"Pata ve vzduchu nebo špička ven. Zkrať krok."},{"id":23,"n":"Předloktí a zápěstí","j":"","o":["paze"],"s":"predlokti","t":25,"str":1,"postup":["Předpaž pravou ruku, dlaň vpřed, prsty nahoru.","Levou rukou přitáhni prsty k sobě.","Loket nech propnutý.","Zopakuj s prsty dolů. Pak vyměň strany."],"chyba":"Škubání za prsty. Táhni plynule."},{"id":24,"n":"Štěně","j":"Uttána šišósana","o":["ramena","hrudnik","zada"],"s":"ramena,hzada|prsa","t":35,"str":0,"postup":["Začni na dlaních a kolenou.","Boky nech nad koleny, ruce posouvej dopředu.","Hrudník a čelo nech klesat k zemi.","Paže drž aktivní."],"chyba":"Zadek padá na paty. Drž boky nad koleny."},{"id":25,"n":"Roznožení v sedě","j":"Upavišta kónásana","o":["kycle","zadnistehna"],"s":"pritah,zstehna|","t":40,"str":0,"postup":["Sedni si a roznož tak, aby záda zůstala rovná.","Špičky a kolena míří ke stropu.","Předkloň se z kyčlí, ruce posouvej vpřed.","Když se bedra kulatí, sedni si na deku."],"chyba":"Kolena se stáčejí dovnitř. Zmenši rozsah."},{"id":26,"n":"Paže přes hrudník","j":"","o":["ramena"],"s":"ramena|hzada","t":25,"str":1,"postup":["Stůj rovně, ramena dolů.","Pravou paži natáhni přes hrudník doleva.","Levým předloktím ji přitáhni nad loktem.","Pak vyměň strany."],"chyba":"Zvednuté rameno. Stáhni ho od ucha."},{"id":27,"n":"Hrudník o zeď","j":"","o":["hrudnik","paze"],"s":"prsa|ramena,biceps","t":30,"str":1,"postup":["Stoupni si bokem ke zdi.","Pravé předloktí opři o zeď, loket ve výšce ramene.","Vykroč a otáčej trup od zdi.","Rameno drž dole. Pak vyměň strany."],"chyba":"Loket moc vysoko nebo prohnutá bedra. Uber rotaci."},{"id":28,"n":"Úklon v sedě","j":"Párśva sukhásana","o":["zada","bricho"],"s":"bricho,hzada|ramena","t":30,"str":1,"postup":["Sedni si do zkříženého sedu, záda rovná.","Pravou ruku opři o zem vedle těla.","Levou paži natáhni přes hlavu doprava.","Obě sedací kosti drž na zemi. Pak vyměň strany."],"chyba":"Trup padá dopředu. Drž hrudník otevřený."},{"id":29,"n":"Předklon k jedné noze","j":"Džánu šíršásana","o":["zadnistehna","zada"],"s":"zstehna|szada,lytka","t":35,"str":1,"postup":["Sedni si, pravou nohu natáhni před sebe.","Levou nohu pokrč, chodidlo opři o pravé stehno.","Předkloň se z kyčlí nad pravou nohu.","Sáhni na holeň nebo chodidlo. Pak vyměň strany."],"chyba":"Kulatá záda kvůli dosahu. Sáhni jen na holeň."},{"id":30,"n":"Ještěrka","j":"Utthán prišthásana","o":["kycle"],"s":"kycel,pritah|hyzde,zstehna","t":35,"str":1,"postup":["Začni ve výpadu, pravé chodidlo vpředu.","Obě ruce polož dovnitř od pravého chodidla.","Levé koleno polož, boky nech klesat.","Když to jde, opři předloktí. Pak vyměň strany."],"chyba":"Přední koleno padá dovnitř. Drž ho nad chodidlem."},{"id":31,"n":"Sfinga","j":"Sálamba bhudžangásana","o":["bricho","zada"],"s":"bricho|szada,prsa","t":45,"str":0,"postup":["Lehni si na břicho, nohy natažené.","Lokty dej pod ramena, předloktí na zem.","Zvedni hrudník, boky nech na zemi.","Ramena stáhni dolů, dívej se před sebe."],"chyba":"Ramena u uší. Odtlač předloktí od země."}];
+const PROT_SOUBOR = "protazeni.bin?v=2", PROT_POCET = 32;
+const PROT_OBR = {"1":[0],"2":[1,2],"3":[3],"4":[4],"5":[5],"6":[6],"7":[7],"8":[8],"9":[9],"10":[10],"11":[11],"12":[12],"13":[13],"14":[14],"15":[15],"16":[16],"17":[17],"18":[18],"19":[19],"20":[20],"21":[21],"22":[22],"23":[23],"24":[24],"25":[25],"26":[26],"27":[27],"28":[28],"29":[29],"30":[30],"31":[31]};
+const PROT_ZDROJ = {"1":{"a":"Elina Fairytale","l":"Pexels License","u":"https://www.pexels.com/photo/women-practicing-yoga-3822164/","lu":"https://www.pexels.com/license/","z":"ořez"},"2":{"a":"Anastasia Shuraeva","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-gray-long-sleeve-shirt-and-black-leggings-doing-yoga-on-black-yoga-mat-7663227/","lu":"https://www.pexels.com/license/","z":"ořez"},"3":{"a":"A frame in motion","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-meditating-in-the-garden-11387441/","lu":"https://www.pexels.com/license/","z":"ořez"},"4":{"a":"Vlada Karpovich","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-doing-yoga-4534585/","lu":"https://www.pexels.com/license/","z":"ořez"},"5":{"a":"Elina Fairytale","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-downward-dog-pose-3822118/","lu":"https://www.pexels.com/license/","z":"ořez"},"6":{"a":"Alexy Almond","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-purple-long-sleeve-shirt-and-black-pants-sitting-on-gray-textile-3758155/","lu":"https://www.pexels.com/license/","z":"ořez"},"7":{"a":"Alexy Almond","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-purple-long-sleeve-shirt-and-grey-leggings-3756514/","lu":"https://www.pexels.com/license/","z":"ořez"},"8":{"a":"Miriam Alonso","l":"Pexels License","u":"https://www.pexels.com/photo/fit-asian-woman-doing-supine-spinal-twist-on-yoga-mat-7592444/","lu":"https://www.pexels.com/license/","z":"ořez"},"9":{"a":"Vlada Karpovich","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-lying-on-the-floor-4534640/","lu":"https://www.pexels.com/license/","z":"ořez","p":"Na fotce varianta s oběma koleny."},"10":{"a":"Vlada Karpovich","l":"Pexels License","u":"https://www.pexels.com/photo/woman-lying-on-a-yoga-mat-4534632/","lu":"https://www.pexels.com/license/","z":"ořez"},"11":{"a":"Brian Silva","l":"Pexels License","u":"https://www.pexels.com/photo/diverse-group-in-gym-performing-floor-stretches-39214328/","lu":"https://www.pexels.com/license/","z":"ořez"},"12":{"a":"Alexy Almond","l":"Pexels License","u":"https://www.pexels.com/photo/photo-of-woman-touching-her-feet-3758142/","lu":"https://www.pexels.com/license/","z":"ořez"},"13":{"a":"Thirdman","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-doing-yoga-6958383/","lu":"https://www.pexels.com/license/","z":"ořez"},"14":{"a":"Vi Nguyen","l":"Pexels License","u":"https://www.pexels.com/photo/woman-practising-yoga-in-pink-outfit-17572147/","lu":"https://www.pexels.com/license/","z":"ořez"},"15":{"a":"Monstera Production","l":"Pexels License","u":"https://www.pexels.com/photo/slim-young-woman-performing-anjaneyasana-yoga-pose-on-mat-at-home-5331197/","lu":"https://www.pexels.com/license/","z":"ořez"},"16":{"a":"Vlada Karpovich","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-bending-her-body-while-standing-on-a-yoga-mat-4534679/","lu":"https://www.pexels.com/license/","z":"ořez"},"17":{"a":"Vlada Karpovich","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-doing-yoga-4534589/","lu":"https://www.pexels.com/license/","z":"ořez"},"18":{"a":"Miriam Alonso","l":"Pexels License","u":"https://www.pexels.com/photo/unrecognizable-woman-doing-cow-face-asana-7593001/","lu":"https://www.pexels.com/license/","z":"ořez"},"19":{"a":"Leeloo The First","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-eagle-pose-8916217/","lu":"https://www.pexels.com/license/","z":"ořez"},"20":{"a":"Polina Tankilevitch","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-gray-jacket-stretching-in-the-park-7746211/","lu":"https://www.pexels.com/license/","z":"ořez"},"21":{"a":"Ivan S","l":"Pexels License","u":"https://www.pexels.com/photo/woman-in-brown-tank-top-and-leggings-bending-her-body-7900295/","lu":"https://www.pexels.com/license/","z":"ořez"},"22":{"a":"Ketut Subiyanto","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-stretching-outdoors-5036898/","lu":"https://www.pexels.com/license/","z":"ořez"},"23":{"a":"Ron Lach","l":"Pexels License","u":"https://www.pexels.com/photo/a-woman-in-black-tank-top-doing-stretching-7901500/","lu":"https://www.pexels.com/license/","z":"ořez","p":"Na fotce prsty dolů."},"24":{"a":"Vi Nguyen","l":"Pexels License","u":"https://www.pexels.com/photo/stretching-woman-in-red-bodysuit-17572084/","lu":"https://www.pexels.com/license/","z":"ořez"},"25":{"a":"Allan Mas","l":"Pexels License","u":"https://www.pexels.com/photo/faceless-man-stretching-legs-on-embankment-near-city-river-5368922/","lu":"https://www.pexels.com/license/","z":"ořez"},"26":{"a":"Klaus Nielsen","l":"Pexels License","u":"https://www.pexels.com/photo/serious-man-stretching-arms-during-workout-preparation-6303724/","lu":"https://www.pexels.com/license/","z":"ořez"},"27":{"a":"RDNE Stock project","l":"Pexels License","u":"https://www.pexels.com/photo/woman-holding-a-wooden-column-8402218/","lu":"https://www.pexels.com/license/","z":"ořez","p":"Na fotce varianta s nataženou paží."},"28":{"a":"Yan Krukau","l":"Pexels License","u":"https://www.pexels.com/photo/slender-lady-raising-hand-while-practicing-yoga-in-colorful-park-4458019/","lu":"https://www.pexels.com/license/","z":"ořez"},"29":{"a":"Jonathan Borba","l":"Pexels License","u":"https://www.pexels.com/photo/man-in-white-tank-top-and-orange-shorts-sitting-on-black-yoga-mat-14036851/","lu":"https://www.pexels.com/license/","z":"ořez"},"30":{"a":"Vitaly Gariev","l":"Pexels License","u":"https://www.pexels.com/photo/person-doing-yoga-in-modern-living-room-36764447/","lu":"https://www.pexels.com/license/","z":"ořez","p":"Na fotce lehčí varianta, opora o ruce."},"31":{"a":"Tim Samuel","l":"Pexels License","u":"https://www.pexels.com/photo/woman-doing-yoga-6697176/","lu":"https://www.pexels.com/license/","z":"ořez"}};   /* autor a licence fotky, zobrazuje se v detailu */
+const PROT_MAP = Object.fromEntries(PROT.map(p => [p.id, p]));
+const PROT_OBLASTI = [["krk","Krk"],["ramena","Ramena"],["paze","Paže"],["hrudnik","Hrudník"],["zada","Záda"],["bricho","Břicho"],
+  ["kycle","Kyčle a hýždě"],["prednistehna","Přední stehna"],["zadnistehna","Zadní stehna"],["lytka","Lýtka"]];
+const PROT_SPANI = [2, 1, 3, 7, 6, 12, 10, 9, 11, 8, 13];
+const PROT_CELO = [28, 7, 29, 2, 3, 5, 15, 30, 14, 31, 1, 6];   /* sed, čtyři, výpady, leh, závěr */
+const PROT_PRIPRAVA = 5, PROT_MAX = 8;   /* s na změnu polohy, délka sestavy Pro mě */
+let protFiltr = null, protHra = null, protTimer = null, protPohyb = null;
+let protData = null, protMeze = [];
+const protUrl = [];
+function vProtazeni(){ return !document.getElementById("viewProtazeni").classList.contains("hidden"); }
+function protSvaly(p){ const [h, v] = p.s.split("|"); return {p:h.split(",").filter(Boolean), s:(v || "").split(",").filter(Boolean)}; }
+/* unavené svaly z historie, nejvíc unavený první */
+function protUnavene(){
+  if(!historie.length) return [];
+  const F = unavaSvalu(historie, ted());
+  return Object.keys(F).filter(k => F[k] >= REGEN_PRAH).sort((a, b) => F[b] - F[a]);
+}
+function protProMe(){
+  if(!historie.length) return [];
+  const F = unavaSvalu(historie, ted()), f = k => F[k] >= REGEN_PRAH ? F[k] : 0;
+  return PROT.map(p => { const m = protSvaly(p); return {p, b:m.p.reduce((a, k) => a + f(k), 0) / m.p.length + 0.3 * m.s.reduce((a, k) => a + f(k), 0) / (m.s.length || 1)}; })
+    .filter(x => x.b > 0).sort((a, b) => b.b - a.b || a.p.id - b.p.id).slice(0, PROT_MAX).map(x => x.p);
+}
+function protVyber(f){
+  if(f === "me") return protProMe();
+  if(f === "spani") return PROT_SPANI.map(i => PROT_MAP[i]);
+  if(f === "celo") return PROT_CELO.map(i => PROT_MAP[i]);
+  if(f === "vse") return PROT;
+  return PROT.filter(p => p.o.includes(f));
+}
+function protMinut(L){ return Math.max(1, Math.round(L.reduce((a, p) => a + (p.t + PROT_PRIPRAVA) * (p.str ? 2 : 1), 0) / 60)); }
+function sklonPoloha(n){ return n === 1 ? "poloha" : (n >= 2 && n <= 4 ? "polohy" : "poloh"); }
+function protSvalyText(L){ return L.map(k => (SVAL_NAZEV[k] || k).toLowerCase()).join(", "); }
+function renderProtKarta(){
+  const U = protUnavene();
+  document.getElementById("ptKartaS").textContent = U.length ? `unavené: ${protSvalyText(U.slice(0, 3))}` : `${PROT.length} ${sklonPoloha(PROT.length)} podle partií`;
+}
+
+/* ---------- obrázky ---------- */
+function protHranice(d){   /* začátky obrázků z hlaviček WebP, null = soubor není celý */
+  const v = new DataView(d), m = [0]; let p = 0;
+  while(p < d.byteLength){
+    if(p + 12 > d.byteLength || v.getUint32(p) !== 0x52494646 || v.getUint32(p + 8) !== 0x57454250) return null;
+    p += v.getUint32(p + 4, true) + 8; m.push(p);
+  }
+  return p === d.byteLength && m.length === PROT_POCET + 1 ? m : null;
+}
+async function nactiProtazeni(){
+  if(protData || !PROT_POCET || typeof fetch !== "function") return;
+  try{
+    const r = await fetch(PROT_SOUBOR); if(!r.ok) return;
+    const d = await r.arrayBuffer(), m = protHranice(d); if(!m) return;
+    protMeze = m; protData = d;
+  }catch(e){ return; }
+  if(vProtazeni()){ if(protHra) renderProtHra(); else renderProtazeni(); }
+}
+function protObr(id, tag, attr){
+  const L = protData && Object.prototype.hasOwnProperty.call(PROT_OBR, id) ? PROT_OBR[id] : null;
+  if(!L) return `<${tag} class="pt-o pt-nic"${attr || ""}>${esc(PROT_MAP[id].n.slice(0, 1))}</${tag}>`;
+  const img = L.map(i => {
+    if(!protUrl[i]) protUrl[i] = URL.createObjectURL(new Blob([protData.slice(protMeze[i], protMeze[i + 1])], {type:"image/webp"}));
+    return `<img src="${protUrl[i]}" alt="" decoding="async">`;
+  });
+  return `<${tag} class="pt-o"${attr || ""}>${img.join("")}</${tag}>`;
+}
+/* dvě polohy (výchozí a cílová) se střídají, jedna fotka stojí */
+function protHybej(koren){
+  clearInterval(protPohyb); protPohyb = null;
+  const b = koren && [...koren.querySelectorAll(".pt-o")].find(x => x.querySelectorAll("img").length > 1);
+  if(!b) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ b.classList.add("p2"); return; }
+  protPohyb = setInterval(() => { if(!b.isConnected){ clearInterval(protPohyb); protPohyb = null; return; } b.classList.toggle("p2"); }, 1800);
+}
+
+/* ---------- přehled ---------- */
+function ukazProtazeni(f){
+  cvZavri(); zavriDen();
+  protHra = null;
+  protFiltr = f || (protProMe().length ? "me" : "spani");
+  document.getElementById("viewList").classList.add("hidden");
+  document.getElementById("viewProtazeni").classList.remove("hidden");
+  renderProtazeni(); nactiProtazeni();
+  window.scrollTo(0, 0);
+}
+function protZavri(){
+  clearInterval(protTimer); protTimer = null; clearInterval(protPohyb); protPohyb = null; protHra = null;
+  document.getElementById("viewProtazeni").classList.add("hidden");
+}
+function protZpet(){
+  if(!protHra){ ukazSeznam(); return; }
+  protKonec();
+}
+function protFiltruj(f){ protFiltr = f; renderProtazeni(); }
+function renderProtazeni(){
+  const me = protProMe();
+  if(protFiltr === "me" && !me.length) protFiltr = "spani";
+  const L = protVyber(protFiltr), U = protUnavene();
+  const chip = (k, n) => `<button class="chip ${protFiltr === k ? "on" : ""}" aria-pressed="${protFiltr === k}" onclick="protFiltruj('${k}')">${n}</button>`;
+  const nazev = protFiltr === "me" ? "Pro unavené svaly" : protFiltr === "spani" ? "Před spaním" : protFiltr === "celo" ? "Celé tělo" : protFiltr === "vse" ? "Všechny polohy" : PROT_OBLASTI.find(x => x[0] === protFiltr)[1];
+  document.getElementById("ptNadpis").textContent = "Protažení a jóga";
+  document.getElementById("ptObsah").innerHTML = `
+    <div class="pt-chips">${me.length ? chip("me", "Pro mě") : ""}${chip("celo", "Celé tělo")}${chip("spani", "Před spaním")}${PROT_OBLASTI.map(([k, n]) => chip(k, n)).join("")}${chip("vse", "Vše")}</div>
+    <div class="pt-start"><span><b>${nazev}</b><small>${L.length} ${sklonPoloha(L.length)} · asi ${protMinut(L)} min${protFiltr === "me" ? " · " + esc(protSvalyText(U.slice(0, 3))) : ""}</small></span><button class="btn primary" onclick="protSpust()">Spustit</button></div>
+    <p class="pt-rada">Drž mírný tah, nikdy bolest. Vhodné po tréninku nebo večer.</p>
+    <div class="pt-list">${L.map(p => `<button class="pt-k" onclick="protDetail(${p.id})">${protObr(p.id, "span")}<b>${esc(p.n)}</b><small>${p.t} s${p.str ? " na stranu" : ""} · ${esc(protSvalyText(protSvaly(p).p))}</small></button>`).join("")}</div>`;
+  protHybej(null);
+}
+function protTelo(p){
+  const m = protSvaly(p), d = document.createElement("div");
+  d.className = "pt-telo"; d.innerHTML = teloSvg("f") + teloSvg("b");
+  d.querySelectorAll("path[data-k]").forEach(x => {
+    const k = x.getAttribute("data-k"); if(k !== "_") x.setAttribute("class", m.p.includes(k) ? "p" : m.s.includes(k) ? "v" : "");
+  });
+  return d.outerHTML;
+}
+function protAutor(id){
+  const z = Object.prototype.hasOwnProperty.call(PROT_ZDROJ, id) ? PROT_ZDROJ[id] : null;
+  return !z || !protData ? "" : `<div class="pt-foto">${z.p ? esc(z.p) + " " : ""}Foto: <a href="${esc(z.u)}" target="_blank" rel="noopener noreferrer">${esc(z.a)}</a>, ${z.lu ? `<a href="${esc(z.lu)}" target="_blank" rel="noopener noreferrer">${esc(z.l)}</a>` : esc(z.l)}${z.z ? ", " + esc(z.z) : ""}</div>`;
+}
+function protDetail(id){
+  const p = PROT_MAP[id]; if(!p) return;
+  lbAkceFn = null;
+  const box = document.getElementById("lbImgs");
+  box.classList.remove("s-kresbou");
+  box.innerHTML = protObr(id, "div") + protTelo(p) + protAutor(id);
+  document.getElementById("lbAkce").innerHTML = "";
+  document.getElementById("lbVideo").innerHTML = "";
+  document.getElementById("lbCap").textContent = p.n;
+  document.getElementById("lbSub").textContent = [p.j, `${p.t} s${p.str ? " na každou stranu" : ""}`, protSvalyText(protSvaly(p).p)].filter(Boolean).join(" · ");
+  document.getElementById("lbTech").innerHTML = `<div class="lb-card ok"><h4>Správný postup</h4><ol>${p.postup.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="lb-card warn"><h4>Častá chyba</h4><ul><li>${esc(p.chyba)}</li></ul></div>`;
+  document.getElementById("lightbox").classList.add("open");
+  protHybej(box);
+}
+
+/* ---------- vedená sestava ---------- */
+/* kroky: poloha a strana. Každý začíná přípravou, čas jde z časového razítka, obrazovka zůstává rozsvícená. */
+function protSpust(){
+  const L = protVyber(protFiltr); if(!L.length) return;
+  pauzaZvukPriprav();
+  protHra = {k:L.flatMap(p => p.str ? [{p, st:"pravá strana"}, {p, st:"levá strana"}] : [{p, st:""}]), i:0, faze:"pr", konec:0, stoji:0};
+  protKrok(0);
+  clearInterval(protTimer); protTimer = setInterval(protTik, 250);
+  wakeLockOn();
+}
+function protKrok(i){
+  const h = protHra; if(!h) return;
+  if(i >= h.k.length){ toast("Protaženo, hotovo"); protKonec(); return; }
+  h.i = Math.max(0, i); h.faze = "pr"; h.konec = ted() + PROT_PRIPRAVA * 1000;
+  if(h.stoji) h.stoji = ted();
+  renderProtHra();
+  window.scrollTo(0, 0);
+}
+function protTik(){
+  const h = protHra; if(!h || h.stoji) return;
+  if(ted() >= h.konec){
+    if(h.faze === "pr"){ h.faze = "drz"; h.konec = ted() + h.k[h.i].p.t * 1000; pauzaSignal(); renderProtHra(); }
+    else { pauzaSignal(); protKrok(h.i + 1); }
+    return;
+  }
+  protCas();
+}
+function protCas(){
+  const h = protHra, e = document.getElementById("ptCas"); if(!h || !e) return;
+  const z = Math.max(0, Math.ceil((h.konec - (h.stoji || ted())) / 1000));
+  e.textContent = h.faze === "pr" ? z : `${Math.floor(z / 60)}:${String(z % 60).padStart(2, "0")}`;
+}
+function protPauza(){
+  const h = protHra; if(!h) return;
+  if(h.stoji){ h.konec += ted() - h.stoji; h.stoji = 0; pauzaZvukPriprav(); wakeLockOn(); }
+  else { h.stoji = ted(); wakeLockOff(); }
+  renderProtHra();
+}
+function protKonec(){
+  clearInterval(protTimer); protTimer = null; protHra = null; wakeLockOff();
+  renderProtazeni(); window.scrollTo(0, 0);
+}
+function renderProtHra(){
+  const h = protHra; if(!h) return;
+  const {p, st} = h.k[h.i], dalsi = h.k[h.i + 1];
+  document.getElementById("ptNadpis").textContent = `${new Set(h.k.slice(0, h.i + 1).map(x => x.p.id)).size} z ${new Set(h.k.map(x => x.p.id)).size}`;
+  document.getElementById("ptObsah").innerHTML = `<div class="pt-hra">${protObr(p.id, "div")}
+    <h3>${esc(p.n)}</h3><div class="pt-st">${[st, h.stoji ? "pozastaveno" : h.faze === "pr" ? "připrav se" : "drž a dýchej"].filter(Boolean).join(" · ")}</div>
+    <div class="pt-cas${h.faze === "pr" ? " pr" : ""}" id="ptCas" role="timer"></div>
+    <ol>${p.postup.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="pt-ovl"><button class="btn" onclick="protKrok(protHra.i - 1)"${h.i ? "" : " disabled"}>Předchozí</button><button class="btn primary" onclick="protPauza()">${h.stoji ? "Pokračovat" : "Pauza"}</button><button class="btn" onclick="protKrok(protHra.i + 1)">${dalsi ? "Další" : "Konec"}</button></div></div>`;
+  protCas(); protHybej(document.getElementById("ptObsah"));
+}
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && protHra && !protHra.stoji){ protTik(); wakeLockOn(); } });
 
 /* ================= PAUZA MEZI SÉRIEMI ================= */
 /* ✓ série spustí odpočet od výchozí délky (uiStav.pauzaCil, s, výchozí 90). −15 s / +15 s mění zbývající čas běžící pauzy. Na 0:00 zvuk, vibrace, zelená a přetah. */
@@ -3943,18 +4315,20 @@ function impZavritNeboZpet(){ if(impZTipu){ importData = null; ukazTipKrok(); } 
 function setTipKat(k){ tipKat = k; renderTip(); }
 function renderTip(){
   const maHist = historie.length > 0, F = maHist ? unavaSvalu(historie, ted()) : {};
-  let L = SABLONY.map((sb, i) => ({sb, i, u:unavaSablony(sb, F)}));
+  const sport = planAkt(), now = ted();
+  let L = SABLONY.map((sb, i) => ({sb, i, u:unavaSablony(sb, F), kon:planKonflikt(sablonaData(sb).cviky, sport, historie, now)}));
   if(tipKat !== "dop") L = L.filter(x => x.sb.k === tipKat);
-  if(maHist) L.sort((a, b) => (a.u.max >= REGEN_PRAH) - (b.u.max >= REGEN_PRAH) || a.u.max - b.u.max || a.i - b.i);
-  document.getElementById("tipLead").textContent = maHist
+  if(maHist || sport) L.sort((a, b) => (a.u.max >= REGEN_PRAH || a.kon.length > 0) - (b.u.max >= REGEN_PRAH || b.kon.length > 0) || a.u.max - b.u.max || a.i - b.i);
+  document.getElementById("tipLead").textContent = sport
+    ? `${planKdy(sport.d, dnesISO())} ${SPORT_NAZEV(sport.c).toLowerCase()}. Nahoře tréninky, které ti na něj nechají síly.` : maHist
     ? "Nahoře tréninky na odpočaté svaly podle mapy regenerace."
     : "Vyber partii. Trénink si pak uložíš a můžeš upravit.";
   document.getElementById("tipChips").innerHTML = [["dop", "Doporučené"], ...TIP_KAT].map(([k, n]) =>
     `<button class="chip ${tipKat === k ? "on" : ""}" onclick="setTipKat('${k}')">${esc(n)}</button>`).join("");
-  document.getElementById("tipList").innerHTML = L.length ? L.map(({sb, u}, idx) => {
+  document.getElementById("tipList").innerHTML = L.length ? L.map(({sb, u, kon}, idx) => {
     const d = sablonaData(sb), serie = d.cviky.reduce((a, c) => a + c.serie, 0);
     const partie = [...new Set(d.cviky.map(c => CVIK_MAP[c.cvikId].p))];
-    const tag = !maHist ? "" : u.max >= REGEN_PRAH
+    const tag = kon.length ? `<span class="tip-tag warn">Unaví ${esc(planSvalyText(kon))} před ${SPORT_PRED[sport.c]}</span>` : !maHist ? "" : u.max >= REGEN_PRAH
       ? `<span class="tip-tag warn">${esc(SVAL_NAZEV[u.k] || u.k)} ještě regeneruje</span>`
       : `<span class="tip-tag ok">✓ svaly odpočaté${idx === 0 && tipKat === "dop" ? " · doporučeno" : ""}</span>`;
     return `<button class="tip-item" onclick="vyberSablonu('${sb.id}')">
@@ -3982,6 +4356,90 @@ function toast(msg){
   toastTimer = setTimeout(()=>el.classList.remove("show"), 1800);
 }
 
+/* ================= WIDGET PRO CLAUDE ================= */
+/* Posílá souhrn na adresu, kterou si člověk sám vloží. Bez adresy se nic neposílá.
+   KEY_WD = {url, posl: poslední doručený souhrn bez času, ts: kdy} */
+const KEY_WD = "posilovna.widget.v1";
+const WD_URL = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,200}\/exec$/;
+const WD_PARTIE = {Ramena:["ramena"], Prsa:["prsa"], "Záda":["hzada", "szada", "trapez"],
+  Nohy:["pstehna", "zstehna", "hyzde", "pritah", "lytka", "kycel", "holen"], Biceps:["biceps"], Triceps:["triceps"], "Břicho":["bricho"]};
+let widgetStav = null, widgetCas = null, widgetBezi = false, widgetZnovu = false;
+function widgetNacti(){
+  const w = nacti(KEY_WD, null);
+  return w && typeof w === "object" && typeof w.url === "string" && WD_URL.test(w.url) ? w : null;
+}
+function widgetSouhrn(){
+  const now = ted(), dnes = dnesISO(), po = tydenKlic(dnes), si = streakInfo(historie, dnes);
+  const z = zaznamyUnavy(historie, now).sort((a, b) => a.t - b.t).slice(-40).map(x => {
+    const m = {};
+    for(const [n, svaly] of Object.entries(WD_PARTIE)){
+      const ser = Math.max(0, ...x.sv.filter(y => svaly.includes(y.k)).map(y => y.ser));   /* nejzatíženější sval partie */
+      if(ser > 0) m[n] = Math.min(200, Math.round(ser * 10) / 10);
+    }
+    return [x.t, m];
+  });
+  const dny = [...new Set(historie.filter(h => tydenKlic(h.d) === po && h.d <= dnes).map(h => (zIso(h.d).getDay() + 6) % 7))].sort();
+  const s = {};
+  for(const a of progresPartii("30")){
+    const n = Object.keys(WD_PARTIE).find(k => k.toLowerCase() === a.p);
+    if(n && Number.isFinite(a.pct)) s[n] = Math.min(1000, Math.round(a.pct * 10) / 10);
+  }
+  return {v:1, z, w:{po, dny, tydny:si.streak}, s};
+}
+function widgetNaplanovat(){   /* víc zápisů za sebou = jedno odeslání */
+  if(!widgetNacti()) return;
+  clearTimeout(widgetCas);
+  widgetCas = setTimeout(() => widgetPoslat(false), 1500);
+}
+async function widgetPoslat(vzdy){
+  const w = widgetNacti(); if(!w) return;
+  if(widgetBezi){ widgetZnovu = true; return; }
+  const data = widgetSouhrn(), otisk = JSON.stringify(data);
+  if(!vzdy && w.posl === otisk) return;
+  widgetBezi = true; widgetStav = "Odesílám…"; renderWidget();
+  let ok = false;
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 20000);
+  try{   /* text/plain = jednoduchý požadavek bez preflightu, Apps Script OPTIONS neumí */
+    const r = await fetch(w.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({...data, t:ted()}),
+      credentials:"omit", referrerPolicy:"no-referrer", signal:stop.signal});
+    ok = r.ok && (await r.json()).ok === true;
+  }catch(e){}
+  clearTimeout(limit);
+  widgetBezi = false;
+  const ted2 = widgetNacti();
+  if(ted2 && ted2.url === w.url){   /* mezitím mohl posílání vypnout */
+    if(ok) safeSet(KEY_WD, JSON.stringify({url:w.url, posl:otisk, ts:ted()}));
+    widgetStav = ok ? null : "Doručení se nepotvrdilo. Repka to zkusí znovu při dalším otevření.";
+  }
+  renderWidget();
+  if(widgetZnovu){ widgetZnovu = false; widgetPoslat(false); }
+}
+function widgetZapnout(){
+  const url = document.getElementById("wdUrl").value.trim();
+  if(!WD_URL.test(url)){ widgetStav = "Adresa nesedí. Začíná https://script.google.com/macros/s/ a končí /exec."; renderWidget(); return; }
+  const w = widgetNacti();
+  if(!w || w.url !== url){ if(!safeSet(KEY_WD, JSON.stringify({url}))) return; }
+  widgetPoslat(true);
+}
+function widgetVypnout(){
+  clearTimeout(widgetCas); widgetZnovu = false;
+  try{ localStorage.removeItem(KEY_WD); }catch(e){}
+  document.getElementById("wdUrl").value = "";
+  widgetStav = "Vypnuto. Nic neodchází. Poslední souhrn zůstává v tabulce."; renderWidget();
+}
+function renderWidget(){
+  const w = widgetNacti(), inp = document.getElementById("wdUrl");
+  document.getElementById("wdSum").textContent = w ? "zapnuto" : "vypnuto";
+  document.getElementById("wdOff").classList.toggle("hidden", !w);
+  document.getElementById("wdOn").textContent = w ? "Poslat teď" : "Uložit a vyzkoušet";
+  if(w && !inp.value) inp.value = w.url;
+  document.getElementById("wdStav").textContent = widgetStav ?? (w && w.ts
+    ? `Odesláno ${kdyText(isoZ(new Date(w.ts)))} v ${new Date(w.ts).toLocaleTimeString("cs-CZ", {hour:"numeric", minute:"2-digit"})}.` : "");
+  document.getElementById("lhFoot").textContent = w ? "Tréninky se ukládají do tohoto prohlížeče. Souhrn odchází do tvé Google tabulky."
+    : "Vše se ukládá automaticky do tohoto prohlížeče.";
+}
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") widgetNaplanovat(); });
+
 /* ================= START ================= */
 swipeZavreni(document.getElementById("pickerTop"), document.querySelector(".picker"), zavriPicker);
 swipeZavreni(document.getElementById("importTop"), document.querySelector(".imp-sheet"), zavriImport);
@@ -3990,6 +4448,8 @@ renderSeznam();
 setInterval(() => {   /* mapa regenerace se mění s časem */
   if(!document.getElementById("viewList").classList.contains("hidden")){ renderMapa(); renderAktivni(); }
 }, 10 * 60 * 1000);
+renderWidget();
+widgetNaplanovat();
 zkontrolujHash();
 </script>
 </body>
