@@ -1046,6 +1046,17 @@
       <div class="wd-bt"><button class="btn primary" id="wdOn" onclick="widgetZapnout()">Uložit a vyzkoušet</button><button class="btn hidden" id="wdOff" onclick="widgetVypnout()">Vypnout</button></div>
       <p id="wdStav" role="status"></p>
     </details>
+    <details class="wd" id="prBox">
+      <summary>Převzít data ze staré Repky</summary>
+      <p id="prNavod"></p>
+      <div class="wd-bt"><button class="btn primary" id="prBtn" onclick="prevzit()"></button></div>
+      <div class="hidden" id="prRucne">
+        <label class="fld" for="prText">Zkopírovaná data</label>
+        <input type="text" id="prText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="wd-bt"><button class="btn" onclick="prevzitText(document.getElementById('prText').value)">Převzít vložená data</button></div>
+      </div>
+      <p id="prStav" role="status"></p>
+    </details>
     <p class="lh-foot" id="lhFoot">Vše se ukládá automaticky do tohoto prohlížeče.</p>
     <!-- CVIČIT dole u palce: position fixed uvnitř #viewList (bez transformovaných předků), schová se s pohledem -->
     <div class="cv-bar" id="cvBar">
@@ -2051,7 +2062,8 @@ function renderSeznam(){
     grid.className = "";
     grid.innerHTML = `<div class="empty"><div class="big"></div>
       Zatím nemáš žádný trénink.<br>Vyber si doporučený, nebo si sestav vlastní.
-      <div><button class="btn primary empty-tip" onclick="otevriTip()">Vybrat doporučený trénink</button></div></div>`;
+      <div><button class="btn primary empty-tip" onclick="otevriTip()">Vybrat doporučený trénink</button></div>
+      <div><button class="btn empty-tip" onclick="prevzitUkaz()">Převzít data ze staré Repky</button></div></div>`;
     return;
   }
   const seraz = [...treninky].sort((a,b)=>(b.updated||0)-(a.updated||0));
@@ -4676,6 +4688,118 @@ function renderWidget(){
 }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") widgetNaplanovat(); });
 
+/* ================= PŘEVZETÍ DAT ZE STARÉ REPKY ================= */
+/* Ve stejném prohlížeči jsou stará data vidět přímo. Appky na ploše iPhonu mají úložiště každá svoje,
+   tam se data nosí schránkou: {repka:1, kdy, data:{"posilovna.…": hodnota}}.
+   Data se slučují, nic se nemaže a převzít jde i opakovaně. */
+const PR_STARE = {treninky:"posilovna.treninky.v1", pamet:"posilovna.pamet.v1", historie:"posilovna.historie.v1",
+  aliasy:"posilovna.aliasy.v1", plan:"posilovna.plan.v1"};
+const prObjekt = x => !!x && typeof x === "object" && !Array.isArray(x);
+const prId = x => typeof x === "string" && /^[\w-]{1,40}$/.test(x);
+const prCvik = id => Number.isInteger(id) && Object.prototype.hasOwnProperty.call(CVIK_MAP, id);
+const prText = x => typeof x === "string" ? x : typeof x === "number" ? String(x) : "";
+function prMistni(){
+  const data = {};
+  for(const k of Object.values(PR_STARE)){ const v = nacti(k, null); if(v !== null) data[k] = v; }
+  const neco = k => Array.isArray(data[k]) && data[k].length > 0;
+  return neco(PR_STARE.treninky) || neco(PR_STARE.historie) ? data : null;
+}
+function prTrenink(t){
+  if(!prObjekt(t) || !prId(t.id) || !Array.isArray(t.cviky)) return null;
+  const jsou = new Set();
+  return {id:t.id, nazev:prText(t.nazev), pozn:prText(t.pozn), updated:Number.isFinite(t.updated) ? t.updated : 0,
+    cviky:t.cviky.filter(c => prObjekt(c) && prCvik(c.cvikId) && !jsou.has(c.cvikId) && jsou.add(c.cvikId)).map(c => ({
+      cvikId:c.cvikId, serie:Math.min(12, Math.max(1, parseInt(c.serie, 10) || 1)), opak:prText(c.opak), vaha:prText(c.vaha), pozn:prText(c.pozn),
+      ...(jeKardio(c.cvikId) ? {rpe:rpeCislo(c.rpe)} : {})}))};
+}
+function prZaznam(z){
+  if(!prObjekt(z) || !prId(z.id) || !platneISO(z.d) || !Array.isArray(z.c) || typeof z.n !== "string") return null;
+  const cislo = x => x === null || Number.isFinite(x) || (typeof x === "string" && /^[\d.,]{0,12}$/.test(x));
+  const out = {...z, tid:prId(z.tid) ? z.tid : null, c:z.c.filter(r => Array.isArray(r) && prCvik(r[0]) && r.every(cislo))};
+  if(!prObjekt(z.s)) delete out.s;
+  else out.s = Object.fromEntries(Object.entries(z.s).filter(([id, sd]) => prCvik(Number(id)) && Array.isArray(sd) && sd.every(x => Array.isArray(x) && x.every(cislo))));
+  return out;
+}
+/* Vrátí {treninky, zaznamy} = kolik jich přibylo nebo se obnovilo, při chybě vyhodí Error s textem pro člověka. */
+function prSluc(data){
+  const T = data[PR_STARE.treninky] ?? [], H = data[PR_STARE.historie] ?? [];
+  if(!Array.isArray(T) || !Array.isArray(H)) throw new Error("Data jsou poškozená. Zkopíruj je ve staré appce znovu.");
+  const mapa = new Map(treninky.map(t => [t.id, t]));
+  let nT = 0;
+  for(const t of T.map(prTrenink)){
+    if(!t) continue;
+    const mam = mapa.get(t.id);
+    if(!mam || t.updated > (mam.updated || 0)){ mapa.set(t.id, t); nT++; }
+  }
+  const zname = new Set(historie.map(z => z.id));
+  const noveH = H.map(prZaznam).filter(z => z && !zname.has(z.id) && zname.add(z.id));
+  const P = {...pamet};
+  if(prObjekt(data[PR_STARE.pamet])) for(const [id, m] of Object.entries(data[PR_STARE.pamet]))
+    if(prCvik(Number(id)) && prObjekt(m) && (m.ts || 0) > (P[id]?.ts || 0)) P[id] = m;
+  const A = {...aliasy};
+  if(prObjekt(data[PR_STARE.aliasy])) for(const [k, id] of Object.entries(data[PR_STARE.aliasy]))
+    if(txAliasOk(k, id) && !Object.prototype.hasOwnProperty.call(A, k)) A[k] = id;
+  const novy = {treninky:[...mapa.values()], historie:[...noveH, ...historie], pamet:P, aliasy:A,
+    plan:planOcisti([...planSport, ...planOcisti(data[PR_STARE.plan])]).sort((a, b) => a.d.localeCompare(b.d))};
+  const zapsat = [[KEY, novy.treninky], [KEY_HIST, novy.historie], [KEY_MEM, novy.pamet], [KEY_ALIAS, novy.aliasy], [KEY_PLAN, novy.plan]];
+  const pred = zapsat.map(([k]) => [k, localStorage.getItem(k)]);
+  try{ for(const [k, v] of zapsat) localStorage.setItem(k, JSON.stringify(v)); }
+  catch(e){   /* buď všechno, nebo nic */
+    for(const [k] of pred) localStorage.removeItem(k);
+    for(const [k, v] of pred) if(v !== null) localStorage.setItem(k, v);
+    throw new Error("V úložišti není místo. Nic se nezměnilo.");
+  }
+  treninky = novy.treninky; historie = novy.historie; pamet = novy.pamet; aliasy = novy.aliasy; planSport = novy.plan;
+  txMemo.clear();
+  return {treninky:nT, zaznamy:noveH.length};
+}
+function prHotovo(data){
+  const stav = document.getElementById("prStav");
+  try{
+    const r = prSluc(data);
+    document.getElementById("prRucne").classList.add("hidden");
+    document.getElementById("prText").value = "";
+    renderSeznam(); widgetNaplanovat();
+    stav.textContent = r.treninky + r.zaznamy
+      ? `Hotovo. Převzato: tréninky ${r.treninky}, záznamy v historii ${r.zaznamy}.` : "Všechno už tu je, nic nového nepřibylo.";
+    toast(r.treninky + r.zaznamy ? "Data převzata" : "Nic nového");
+  }catch(e){ stav.textContent = e.message; }
+}
+function prevzitText(text){
+  let p = null;
+  try{ p = JSON.parse(String(text).trim()); }catch(e){}
+  const stav = document.getElementById("prStav");
+  if(!prObjekt(p) || !Number.isInteger(p.repka) || !prObjekt(p.data)){
+    stav.textContent = "Tohle nejsou data z Repky. Ve staré appce dole klepni na Přenést do panáčkové appky a Zkopírovat data.";
+    return;
+  }
+  if(p.repka !== 1){ stav.textContent = "Data jsou z novější verze Repky. Nejdřív zavři a znovu otevři tuhle appku."; return; }
+  prHotovo(p.data);
+}
+async function prevzit(){
+  const mistni = prMistni();
+  if(mistni){ prHotovo(mistni); return; }
+  let text;
+  try{ text = await navigator.clipboard.readText(); }
+  catch(e){
+    document.getElementById("prRucne").classList.remove("hidden");
+    document.getElementById("prStav").textContent = "Schránku se nepodařilo přečíst. Podrž prst v poli a dej Vložit.";
+    return;
+  }
+  prevzitText(text);
+}
+function renderPrevzit(){
+  const m = !!prMistni();
+  document.getElementById("prNavod").textContent = m
+    ? "Stará Repka je ve stejném prohlížeči. Tréninky, historie, váhy a plán sportu se přidají k těm, co už tu máš."
+    : "Ve staré appce dole klepni na Přenést do panáčkové appky a Zkopírovat data. Pak se vrať sem. Tréninky, historie, váhy a plán sportu se přidají k těm, co už tu máš.";
+  document.getElementById("prBtn").textContent = m ? "Převzít data" : "Vložit zkopírovaná data";
+}
+function prevzitUkaz(){
+  const b = document.getElementById("prBox");
+  b.open = true; b.scrollIntoView({block:"center"});
+}
+
 /* ================= START ================= */
 swipeZavreni(document.getElementById("pickerTop"), document.querySelector(".picker"), zavriPicker);
 swipeZavreni(document.getElementById("importTop"), document.querySelector(".imp-sheet"), zavriImport);
@@ -4685,6 +4809,7 @@ setInterval(() => {   /* mapa regenerace se mění s časem */
   if(!document.getElementById("viewList").classList.contains("hidden")){ renderMapa(); renderAktivni(); }
 }, 10 * 60 * 1000);
 renderWidget();
+renderPrevzit();
 widgetNaplanovat();
 zkontrolujHash();
 nactiKresby();

@@ -994,6 +994,12 @@
       <div class="wd-bt"><button class="btn primary" id="wdOn" onclick="widgetZapnout()">Uložit a vyzkoušet</button><button class="btn hidden" id="wdOff" onclick="widgetVypnout()">Vypnout</button></div>
       <p id="wdStav" role="status"></p>
     </details>
+    <details class="wd" id="exBox">
+      <summary>Přenést do panáčkové appky</summary>
+      <p>Zkopíruje tréninky, historii, váhy a plán sportu. Tady všechno zůstane, nic se nemaže.</p>
+      <div class="wd-bt"><button class="btn primary" onclick="exportKopiruj()">Zkopírovat data</button></div>
+      <p id="exStav" role="status"></p>
+    </details>
     <p class="lh-foot" id="lhFoot">Vše se ukládá automaticky do tohoto prohlížeče.</p>
     <!-- CVIČIT dole u palce: position fixed uvnitř #viewList (bez transformovaných předků), schová se s pohledem -->
     <div class="cv-bar" id="cvBar">
@@ -4444,6 +4450,24 @@ function renderWidget(){
     : "Vše se ukládá automaticky do tohoto prohlížeče.";
 }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") widgetNaplanovat(); });
+
+/* ================= PŘENOS DO PANÁČKOVÉ APPKY ================= */
+/* Formát {repka:1, kdy, data:{klíč: hodnota}} čte panáčková i nativní Repka. Přes schránku, protože
+   každá appka na ploše iPhonu má vlastní úložiště. Adresa widgetu a rozdělaný trénink se nepřenáší. */
+const EXPORT_KLICE = [KEY, KEY_MEM, KEY_HIST, KEY_UI, KEY_ALIAS, KEY_PLAN];
+function exportText(){
+  const data = {};
+  for(const k of EXPORT_KLICE){ const v = nacti(k, null); if(v !== null) data[k] = v; }
+  return JSON.stringify({repka:1, kdy:Date.now(), data});
+}
+async function exportKopiruj(){
+  const el = document.getElementById("exStav");
+  if(!treninky.length && !historie.length){ el.textContent = "Zatím tu není co přenést."; return; }
+  const ok = await kopiruj(exportText());
+  el.textContent = !ok ? "Kopírování se nepovedlo. Zkus to znovu."
+    : "Zkopírováno. Teď otevři panáčkovou appku a dole klepni na Převzít data ze staré Repky."
+      + (aktivni ? " Rozdělaný trénink se nepřenese, nejdřív ho dokonči." : "");
+}
 
 /* ================= START ================= */
 swipeZavreni(document.getElementById("pickerTop"), document.querySelector(".picker"), zavriPicker);
