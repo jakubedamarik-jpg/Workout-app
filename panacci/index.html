@@ -266,6 +266,12 @@
   .d3-hraj{flex:none; width:48px; height:48px; display:grid; place-items:center; border-radius:12px; background:var(--accent); color:#fff}
   .d3-hraj svg{width:18px; height:18px; fill:currentColor}
   .d3-rada label{flex:1; min-width:0; display:grid; text-align:left; font-size:13px; color:var(--muted)}
+  .d3-ch{display:flex; gap:10px; align-items:center; width:100%; min-height:44px; padding:6px 10px; text-align:left; font:inherit; line-height:1.4; color:var(--text); background:var(--card2); border:1px solid var(--border2); border-radius:11px}
+  .d3-ch::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; border:2px solid var(--danger)}
+  .d3-ch[aria-pressed=true]{border-color:var(--danger)}
+  .d3-ch[aria-pressed=true]::before{background:var(--danger)}
+  .lb-card ul.d3-chyby{list-style:none; padding-left:0}
+  .d3-napov{margin:0 0 9px; font-size:13px; color:var(--muted)}
   .d3-rada input{width:100%; height:28px; margin:0; padding:0; accent-color:var(--accent)}
 
   /* ---------- technika ---------- */
@@ -1477,6 +1483,18 @@ const CVIK_MAP = Object.fromEntries(CVIKY.map(c=>[c.id,c]));
 
 /* ============ TECHNIKA: správný postup + časté chyby ============ */
 const TECHNIKA = {
+  33: { // Leg press
+    postup:["Hýždě a bedra opřené, drž se madel","Chodidla uprostřed desky, na šířku ramen","Dolů pomalu, jen kam bedra zůstanou na opěrce","Kolena sledují směr špiček","Nahoru tlakem přes celé chodidlo, kolena nech lehce pokrčená"],
+    chyby:["Hýždě se zvedají z opěrky a bedra se kulatí","Kolena padají dovnitř","Prudké propnutí kolen nahoře","Zvedání pat z desky"]
+  },
+  19: { // Kliky
+    postup:["Dlaně o něco širší než ramena","Zpevni břicho a hýždě, tělo v jedné rovině","Dolů pomalu, lokty šikmo k tělu","Hrudník skoro k zemi, pak plynule nahoru"],
+    chyby:["Bedra se prověšují","Lokty úplně do stran","Hlava padá dolů nebo se předsouvá","Zkrácený rozsah pohybu"]
+  },
+  24: { // Shyby nadhmatem
+    postup:["Úchop nadhmatem, širší než ramena","Nejdřív stáhni lopatky dolů","Táhni lokty dolů k tělu, hrudník k hrazdě","Dolů pomalu až do natažených paží"],
+    chyby:["Bedra se prohýbají a nohy kopou","Start z uvolněných ramen, bez stažení lopatek","Natahování krku bradou k hrazdě","Neúplné natažení paží dole"]
+  },
   11: { // Bench press
     postup:["Stáhni lopatky dolů a k sobě, hrudník nahoru — drž po celou sérii","Nohy pevně na zemi, mírné prohnutí v bedrech (zadek zůstává na lavici)","Úchop tak, aby předloktí byla v dolní pozici svislá","Činku spouštěj kontrolovaně na úroveň spodní části prsou, lokty ~45–70° od těla","Lehký dotek hrudníku bez odrazu, pauza","Tlač nahoru a mírně šikmo zpět nad ramena, zápěstí zpevněná"],
     chyby:["Odraz činky od hrudníku","Zvedání hýždí z lavice","Lokty roztažené do 90° od těla — riziko pro ramena","Volné, nestažené lopatky","Zalomená zápěstí dozadu","Nerovnoměrný nebo příliš široký úchop"]
@@ -1618,11 +1636,12 @@ function renderLbObrazky(id){
 /* ---------- otočné 3D v detailu cviku ----------
    Kód i model se stahují až při otevření detailu. Otevřený je vždy nejvýš jeden, po zavření se paměť uvolní.
    Než se načte (nebo když není signál), zůstává kresba. */
-const TRI_D = new Set([1, 11, 19, 21, 22, 24, 31, 33]), TRI_D_VERZE = "?v=2432ba09";
+const TRI_D = new Set([1, 11, 19, 21, 22, 24, 31, 33]), TRI_D_VERZE = "?v=c1195129";
 let d3 = null, d3Rusi = null;
 function d3Zavri(){
   if(d3Rusi){ d3Rusi.abort(); d3Rusi = null; }
   if(d3){ d3.zavri(); d3 = null; }
+  d3Chyby(0);
   const b = document.getElementById("lb3d"); b.innerHTML = ""; b.classList.remove("nacita");
   b.parentNode.classList.remove("je3d");
 }
@@ -1630,6 +1649,19 @@ function d3Ukaz(na3d){
   const b = document.getElementById("lb3d");
   b.parentNode.classList.toggle("je3d", na3d); b.querySelector(".d3-box").hidden = !na3d;
   b.querySelectorAll(".d3-prep button").forEach((x, i) => x.setAttribute("aria-pressed", (i === 0) === na3d));
+}
+/* časté chyby jako tlačítka: ťuknutí rozsvítí místo na postavě. Bez 3D zůstane obyčejný seznam. */
+function d3Chyby(n){
+  const u = document.querySelector("#lbTech .warn ul"); if(!u) return;
+  const L = [...u.children], T = L.map(x => x.textContent), jde = n > 0 && n === L.length;
+  u.classList.toggle("d3-chyby", jde); u.parentNode.querySelector(".d3-napov")?.remove();
+  L.forEach((x, i) => {
+    x.textContent = jde ? "" : T[i]; if(!jde) return;
+    const t = document.createElement("button"); t.className = "d3-ch"; t.textContent = T[i]; t.setAttribute("aria-pressed", "false");
+    t.onclick = () => { d3Ukaz(true); d3.chyba(i, T[i]); if(d3.stav().chyba !== null) document.getElementById("lb3d").scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+    x.appendChild(t);
+  });
+  if(jde){ const p = document.createElement("p"); p.className = "d3-napov"; p.textContent = "Ťukni na chybu, místo se rozsvítí."; u.before(p); }
 }
 async function d3Otevri(id){
   d3Zavri(); id = Number(id); if(!TRI_D.has(id)) return;
@@ -1645,7 +1677,8 @@ async function d3Otevri(id){
     d3 = h; b.classList.remove("nacita");
     b.innerHTML = '<div class="d3-seg d3-prep" role="group" aria-label="Zobrazení"><button onclick="d3Ukaz(true)">3D</button><button onclick="d3Ukaz(false)">Kresba</button></div>';
     b.appendChild(box); box.addEventListener("d3-ztrata", d3Zavri);   /* systém sebral grafiku: zpátky ke kresbě */
-    d3Ukaz(true);
+    box.addEventListener("d3-chyba", e => document.querySelectorAll("#lbTech .d3-ch").forEach((x, i) => x.setAttribute("aria-pressed", i === e.detail)));
+    d3Ukaz(true); d3Chyby(h.chyb);
   }catch(e){ if(!r.signal.aborted) d3Zavri(); }
 }
 
